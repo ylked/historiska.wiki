@@ -4,7 +4,7 @@
 
 Sur chacune des cartes, une brève description en une dizaine de points permet de s’informer sur les éléments les plus importants concernant l’individu en question. 
 
-Chaque jour, l’utilisateur pourra ouvrir un coffre contenant 10 cartes aléatoirement choisies pour étoffer sa collection. Il sera ainsi possible qu’il possède certaines cartes plusieurs fois. Un système de transfert de propriété lui permettra d’en faire profiter un autre joueur et ainsi favoriser les échanges. 
+Chaque jour, l’utilisateur pourra ouvrir un coffre contenant X cartes aléatoirement choisies pour étoffer sa collection. Il sera ainsi possible qu’il possède certaines cartes plusieurs fois. Un système de transfert de propriété lui permettra d’en faire profiter un autre joueur et ainsi favoriser les échanges. 
 
 ## Les objectifs à atteindre
 
@@ -29,5 +29,3 @@ Chaque jour, l’utilisateur pourra ouvrir un coffre contenant 10 cartes aléato
 2. Une vidéo présentant le produit fini
 3. Diapositives de présentation du projet
 4. Documentation de l’analyse et de la conception
-
-
