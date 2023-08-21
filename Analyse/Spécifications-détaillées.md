@@ -44,7 +44,7 @@ Le nombre de transfert de propriété sera limité à un certain nombre d'opéra
 
 ## Impression des cartes possédées
 
-Une fonctionnalité permet à un utilisateur de générer un document au format PDF contenant le visuel de sa collection de cartes afin de pouvoir l'imprimer. 
+Une fonctionnalité permet à un utilisateur de générer un document au format PDF contenant le visuel de chacune des cartes de sa collection, afin de pouvoir l'imprimer. 
 
 ## Rareté des cartes
 
