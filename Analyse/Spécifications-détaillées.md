@@ -16,7 +16,7 @@ La collection que possède l'utilisateur est exposée sur une page dédiée.
 
 ### Inscription
 
-Afin d’utiliser l’application, chaque utilisateur doit se créer un compte. Pour ce faire, il faut fournir un nom d’utilisateur, une adresse e-mail valide ainsi qu’un mot de passe. 
+Afin d’utiliser l’application, chaque utilisateur doit se créer un compte. Pour ce faire, il faut fournir un nom d’utilisateur, une adresse e-mail valide ainsi qu’un mot de passe sécurisé. 
 
 Pour activer le compte, il faut confirmer l'adresse e-mail via une lien ou un code unique (objectif secondaire).
 
