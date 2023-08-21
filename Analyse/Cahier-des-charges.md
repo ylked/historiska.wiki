@@ -1,5 +1,3 @@
-# Cahier des charges
-
 ## Description du projet
 
 ***Historiska*** est une application web permettant la collection de cartes portant sur des personnages historiques célèbres. 
