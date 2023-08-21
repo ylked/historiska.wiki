@@ -33,3 +33,4 @@ Chaque jour, l’utilisateur pourra ouvrir un coffre contenant X cartes aléatoi
 ## Technologies utilisées
 * Front-end : Vue.js et Node.js
 * Back-end : Laravel
+* Base de données : MySQL
