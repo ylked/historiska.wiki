@@ -39,9 +39,7 @@
 * Cartes goldées
 * Afficher un leader board et afficher le classement
 
-## WP4 Tests
-
-## WP5 Documentation
+## WP4 Documentation
 * Diapositives / présentation
 * Vidéo de démonstration
 
