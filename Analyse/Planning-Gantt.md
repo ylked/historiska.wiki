@@ -1,1 +1,1 @@
-[...]
+![Historiska_-_Gantt](uploads/f4ecca0482a8696a0f56aacd32fcca25/Historiska_-_Gantt.png)
