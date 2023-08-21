@@ -29,3 +29,7 @@ Chaque jour, l’utilisateur pourra ouvrir un coffre contenant X cartes aléatoi
 2. Une vidéo présentant le produit fini
 3. Diapositives de présentation du projet
 4. Documentation de l’analyse et de la conception
+
+## Technologies utilisées
+* Front-end : Vue.js et Node.js
+* Back-end : Laravel
