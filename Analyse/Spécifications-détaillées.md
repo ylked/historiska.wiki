@@ -1,9 +1,9 @@
 
 ## Génération quotidienne de cartes
 
-Tous les jours à une heure précise (minuit par exemple), les joueurs pourront récupérer un paquet de cartes contenant X cartes.
+Tous les jours à une heure donnée (minuit par exemple), les joueurs pourront récupérer un paquet de cartes contenant X cartes.
 
-A l’aide d’une page dédiée, il pourra ouvrir son paquet et découvrir ses cartes générées (nouvelles ou doubles)
+Sur une page dédiée, il pourra ouvrir son paquet et découvrir les cartes qu'il reçues, qui ont été aléatoirement sélectionnées par l'application. Il se pourra donc qu'il possède certaines cartes à plusieurs exemplaires. 
 
 ## Visualisation de la collection de cartes
 
