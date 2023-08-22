@@ -10,11 +10,13 @@
 
 ## WP2 Conception
 
+* Maquette
 * Diagramme de séquence
-* Diagramme Use case
-* Modèle Conceptuel de Données
-* Modèle Logique de Données
-* Diagramme de classe
+* Diagramme de cas d'utilisation
+* Modèle entité-association
+* Modèle relationnel
+* Documentation API REST
+* Schéma des routes
 * Architecture du serveur
 
 ## WP3 Réalisation
