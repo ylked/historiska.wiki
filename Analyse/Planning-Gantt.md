@@ -47,7 +47,7 @@
 * Vidéo de démonstration
 
 # Diagramme de Gantt
-![Historiska_-_GanttV1](uploads/6f8d7f0518c063e3fecc5d059f330f59/Historiska_-_GanttV1.png)
+![Historiska_-_GanttV1](uploads/26daaf436eb18f3d06b84c3122b2cc6b/Historiska_-_GanttV1.png)
 
 Gantt éditable sur le site [Online Gantt](https://www.onlinegantt.com/#/gantt)
-- Fichier Gantt : [Historiska_-_GanttV1.gantt](uploads/9206dc57cfc3960470043d9520f25805/Historiska_-_GanttV1.gantt)
+- Fichier Gantt : [Historiska_-_GanttV1.gantt](uploads/eec8e94d15f5b198b6c1a932def5aa46/Historiska_-_GanttV1.gantt)
