@@ -37,4 +37,4 @@ L'application n'a pas été prévue et pensée pour une version mobile. De ce fa
 ## Technologies utilisées
 * Front-end : Vue.js
 * Back-end : Laravel
-* Base de données : MySQL
+* Base de données : MariaDB
