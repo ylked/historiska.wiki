@@ -19,6 +19,7 @@
 
 ## WP3 Réalisation
 
+* Mise en place infrastructure
 * Création BD
 * Afficher la liste des cartes possédées
 * Afficher le détail de la carte
