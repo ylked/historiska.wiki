@@ -23,6 +23,10 @@ Chaque jour, l’utilisateur pourra ouvrir un coffre contenant X cartes aléatoi
 * Cartes goldées
 * Classement de joueur
 
+## Disclaimer
+
+L'application n'a pas été prévue et pensée pour une version mobile. De ce fait, l'expérience utilisateur sur mobile sera très limitée voir inutilisable.
+
 ## Délivrables
 
 1. Une application web 
