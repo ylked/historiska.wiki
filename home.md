@@ -15,7 +15,7 @@
 
 ## Conception
 
-- [Maquettes](Conception/Maquette)
+- [Maquettes](Conception/Maquettes)
 - [Schéma de classes](Conception/Schéma de classes)
 - [Diagramme de séquences](Conception/Diagramme de séquences)
 - [Diagramme de cas d'utilisation](Conception/Diagramme de cas d'utilisation)
