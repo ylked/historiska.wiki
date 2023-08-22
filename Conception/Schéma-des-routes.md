@@ -1,5 +1,4 @@
-# Schéma des routes
-## Navigation
+# Navigation
 | Route name | URL| HTTP Verb | Description |
 | ------ | ------ | ------ | ------ |
 | Index  | `/`      | GET | Affiche la page d'accueil |
@@ -17,7 +16,7 @@
 | Reward pack | `/reward` | GET | Affiche le pack à ouvrir si pas encore ouvert |
 | Player Ranking | `/ranking` | GET | Affiche le classement des joueurs |
 
-## Requête
+# Requête
 | Route name | URL| HTTP Verb | Description |
 | ------ | ------ | ------ | ------ |
 | Login  | `/login` | POST | Authentification de l'utilisateur |
