@@ -18,6 +18,7 @@
 - [Maquettes](Conception/Maquette)
 - [Schéma de classes](Conception/Schéma de classes)
 - [Diagramme de séquences](Conception/Diagramme de séquences)
+- [Diagramme de cas d'utilisation](Conception/Diagramme de cas d'utilisation)
 - [Modèle entité-association](Conception/Modèle entité-association)
 - [Modèle relationnel](Conception/Modèle relationnel)
 
