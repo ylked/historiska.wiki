@@ -72,11 +72,11 @@ Exemple :
 </tr>
 <tr>
 <td>Description</td>
-<td>Connexion à l'application et récupération du token d'authentification.</td>
+<td>Génération d'un nouveau token d'authentification. </td>
 </tr>
 <tr>
 <td>Conditions</td>
-<td>Être déconnecté (token inexistant ou expiré)</td>
+<td>Aucune.</td>
 </tr>
 <tr>
 <td>Paramètres</td>
@@ -91,12 +91,13 @@ Exemple :
 </td>
 </tr>
 <tr>
-<td>Réussite 200</td>
+<td>Réussite</td>
 <td>
 
 ```json
 {
   "success": true,
+  "status": 200,
   "token": "<new api token>",
   "expires_at": "<expiration timestamp>"
 }
@@ -104,25 +105,70 @@ Exemple :
 </td>
 </tr>
 <tr>
-<td>Echec 401</td>
+<td>Echec</td>
 <td>
 
 ```json
 {
   "success": false,
+  "status": 401,
+  "error": "UNAUTHORIZED",
   "message": "incorrect login informations"
 }
 ```
 </td>
 </tr>
+</table>
+
+<table>
 <tr>
-<td>Echec 405</td>
+<th>POST</th>
+<th>
+
+`/logout`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Déconnexion de l'application et suppression (invalidation) du token d'authentification</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>Token existant et valide. </td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>
+
+```json
+{
+  "token": "<valid api token>"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+```json
+{
+  "success": true
+  "status": 200
+}
+```
+</td>
+</tr>
+<tr>
+<td>Echec</td>
 <td>
 
 ```json
 {
   "success": false,
-  "message": "Account already logged in. Please logout first"
+  "status": 401,
+  "error": "UNAUTHORIZED",
+  "message": "Invalid token"
 }
 ```
 </td>
