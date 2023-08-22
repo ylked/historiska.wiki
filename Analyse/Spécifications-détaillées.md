@@ -1,4 +1,4 @@
-# Application
+# Application web
 ## Génération quotidienne de cartes
 
 Chaque jour, à partir d'une heure définie (par exemple minuit), les joueurs auront la possibilité de générer X nouvelles cartes.
