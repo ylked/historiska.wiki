@@ -61,3 +61,71 @@ Exemple :
 </table>
 
 ---
+
+<table>
+<tr>
+<th>POST</th>
+<th>
+
+`/login`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Connexion à l'application et récupération du token d'authentification.</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>Être déconnecté (token inexistant ou expiré)</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>
+
+```json
+{
+  "id": "<username> or <email>",
+  "password": "<password>"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Réussite 200</td>
+<td>
+
+```json
+{
+  "success": true,
+  "token": "<new api token>",
+  "expires_at": "<expiration timestamp>"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Echec 401</td>
+<td>
+
+```json
+{
+  "success": false,
+  "message": "incorrect login informations"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Echec 405</td>
+<td>
+
+```json
+{
+  "success": false,
+  "message": "Account already logged in. Please logout first"
+}
+```
+</td>
+</tr>
+</table>
+
