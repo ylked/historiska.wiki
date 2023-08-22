@@ -1,3 +1,4 @@
+# Application
 ## Génération quotidienne de cartes
 
 Chaque jour, à partir d'une heure définie (par exemple minuit), les joueurs auront la possibilité de générer X nouvelles cartes.
@@ -61,3 +62,6 @@ Pour chaque carte du jeu, il y aura une version "*dorée*" qui aurait une très 
 ## Classement des joueurs
 
 Affichage d'un classement sur un tableau des leaders avec les joueurs ayant les collections les plus complètes.
+
+# Maquette
+[Maquette](https://gitlab-etu.ing.he-arc.ch/isc/2023-24/niveau-3/3281.1-projet-p3-hes-ete-il/gr-4-historiska/historiska/-/wikis/Conception/Maquettes)
