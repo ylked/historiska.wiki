@@ -22,6 +22,7 @@
 - [Modèle entité-association](Conception/Modèle entité-association)
 - [Modèle relationnel](Conception/Modèle relationnel)
 - [Modèle sécurité](Conception/Modèle sécurité)
+- [Schéma des routes](Conception/Schéma des routes)
 
 ## Délivrables
 
