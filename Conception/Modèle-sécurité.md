@@ -2,9 +2,7 @@ Exemple :
 
 <table>
 <tr>
-<th>
-
-</th>
+<th>GET/POST</th>
 <th>
 
 `/<endpoint>`
