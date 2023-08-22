@@ -1,0 +1,37 @@
+@startuml
+left to right direction
+
+' ACTORS
+actor User
+
+' USE CASES AND SYSTEM
+package Home {
+    usecase "See collection cards" as seeCards
+    usecase "See card information" as seeCardInformation
+    usecase "Open cards pack" as openCardsPack
+    usecase "Transfer card" as transferCard
+    usecase "Print cards" as printCards
+    usecase "See players ranking" as playerRanking
+}
+
+package Profil {
+    usecase "Update Email" as updateEmail
+    usecase "Update Password" as updatePass
+}
+
+
+' RELATIONSHIPS BETWEEN ACTORS
+
+' RELATIONSHIPS BETWEEN ACTORS AND USE CASES
+User --> seeCards
+User --> seeCardInformation
+User --> openCardsPack
+User --> transferCard
+User --> printCards
+User --> playerRanking
+
+User --> updateEmail
+User --> updatePass
+
+' RELATIONSHIPS BETWEEN USE CASES
+@enduml
