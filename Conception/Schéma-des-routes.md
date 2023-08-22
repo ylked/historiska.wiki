@@ -10,8 +10,8 @@
 | Forget Pass | `/account/password/forget` | GET | Affiche le formulaire de réinitialisation du mot de passe |
 | Update Pass | `/account/password/update` | GET | Affiche le formulaire de modification du mot de passe |
 | Update Mail | `/account/mail/update` | GET | Affiche le formulaire de modification de l'adresse e-mail |
-| Cards | `/cards` | GET | Affiche la collection de cartes de l'utilisateur |
-| Print | `/cards/print` | GET | Exporte les cartes dans un format imprimable |
+| Collection | `/collection` | GET | Affiche la collection de cartes de l'utilisateur |
+| Print | `/collection/print` | GET | Exporte les cartes dans un format imprimable |
 | Enter card transfer code | `/code` | GET | Affiche le formulaire permettant d'entrer le code de transfert |
 | Reward pack | `/reward` | GET | Affiche le pack à ouvrir si pas encore ouvert |
 | Player Ranking | `/ranking` | GET | Affiche le classement des joueurs |
