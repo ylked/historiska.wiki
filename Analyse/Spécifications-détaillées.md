@@ -9,8 +9,8 @@ Sur une page dédiée, il pourra ouvrir son paquet et découvrir les cartes qu'i
 
 La collection que possède l'utilisateur est exposée sur une page dédiée. 
 
-- Lorsque une carte est cliquée, la carte est agrandie (par exemple avec une fenêtre modale)
-- Lorsque une carte est survolée, le dos contenant la description est révélé. 
+- Lorsqu'une carte est cliquée, la carte est agrandie (par exemple avec une fenêtre modale)
+- Lorsqu'une carte est survolée, le dos contenant la description est révélé. 
 
 ## Gestion des utilisateurs
 
@@ -18,7 +18,7 @@ La collection que possède l'utilisateur est exposée sur une page dédiée.
 
 Afin d’utiliser l’application, chaque utilisateur doit se créer un compte. Pour ce faire, il faut fournir un nom d’utilisateur, une adresse e-mail valide ainsi qu’un mot de passe sécurisé. 
 
-Pour activer le compte, il faut confirmer l'adresse e-mail via une lien ou un code unique (objectif secondaire).
+Pour activer le compte, il faut confirmer l'adresse e-mail via un lien ou un code unique (objectif secondaire).
 
 ### Connexion
 
@@ -40,7 +40,7 @@ Si un joueur possède une carte en plusieurs exemplaires, il pourra la transmett
 
 Le code pourra être entré par l’autre joueur ce qui va alors supprimer la carte du premier inventaire et l’ajouter au deuxième.
 
-Le nombre de transfert de propriété sera limité à un certain nombre d'opération par jour et par joueur.
+Le nombre de transferts de propriété sera limité à un certain nombre d'opérations par jour et par joueur.
 
 ## Impression des cartes possédées
 
@@ -50,8 +50,8 @@ Une fonctionnalité permet à un utilisateur de générer un document au format 
 
 Système permettant de modifier le taux de génération de cartes:
 
-* Arbitrairement en définissant des cartes plus rare que d’autres
-* En choisissant des catégories plus rares que d’autres (par exemple, les scientifiques sont plus rare que les philosophes)
+* Arbitrairement en définissant des cartes plus rares que d’autres
+* En choisissant des catégories plus rares que d’autres (par exemple, les scientifiques sont plus rares que les philosophes)
 
 ## Cartes goldées
 
