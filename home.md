@@ -21,6 +21,7 @@
 - [Diagramme de cas d'utilisation](Conception/Diagramme de cas d'utilisation)
 - [Modèle entité-association](Conception/Modèle entité-association)
 - [Modèle relationnel](Conception/Modèle relationnel)
+- [Modèle sécurité](Conception/Modèle sécurité)
 
 ## Délivrables
 
