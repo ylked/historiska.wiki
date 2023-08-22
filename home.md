@@ -21,7 +21,7 @@
 - [Diagramme de cas d'utilisation](Conception/Diagramme de cas d'utilisation)
 - [Modèle entité-association](Conception/Modèle entité-association)
 - [Modèle relationnel](Conception/Modèle relationnel)
-- [Modèle sécurité](Conception/Documentation API REST)
+- [Documentation API REST](Conception/Documentation API REST)
 - [Schéma des routes](Conception/Schéma des routes)
 
 ## Délivrables
