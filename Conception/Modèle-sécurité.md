@@ -28,7 +28,7 @@ Exemple :
 
 ```json
 {
-  "token": <api token>,
+  "token": "<api token>",
   ...
 }
 ```
@@ -41,7 +41,7 @@ Exemple :
 ```json
 {
   "success": true,
-  "result1": ...,
+  "result1": "...",
   ...
 }
 ```
@@ -50,7 +50,6 @@ Exemple :
 <tr>
 <td>Echec</td>
 <td>
-
 
 ```json
 {
