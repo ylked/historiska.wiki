@@ -1,3 +1,3 @@
-![historiska_1_.svg](uploads/51b04a7de02e23c868893ec7f8542838/historiska_1_.svg)
+![historiska_2_.svg](uploads/65346a55be500c6f6966f998230e893b/historiska_2_.svg)
 
 [public link](https://dbdiagram.io/d/64e36caf02bd1c4a5e22270e) (view only)
