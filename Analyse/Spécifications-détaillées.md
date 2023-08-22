@@ -65,3 +65,22 @@ Affichage d'un classement sur un tableau des leaders avec les joueurs ayant les 
 
 # Maquette
 [Maquette](https://gitlab-etu.ing.he-arc.ch/isc/2023-24/niveau-3/3281.1-projet-p3-hes-ete-il/gr-4-historiska/historiska/-/wikis/Conception/Maquettes)
+
+# Spécification technique
+## Architecture
+### Front-end
+- Framework : Vue.js 3.3.4
+- Environnement de développement : Vite.js 4.4.5
+- Langage : Typescript 5.0.2
+
+### Back-end
+- Framework : Laravel 10.10
+- Langage : PHP 8.1
+
+### Base de données
+MariaDB 11.0.3
+
+## Plateforme
+- Windows
+- Linux
+- MacOS
