@@ -30,8 +30,6 @@
 | Card  | `/cards` | GET | Récupère les informations de toutes cartes |
 | Cards categories | `/cards/categories` | GET | Récupère toutes les catégories de cartes existantes |
 | Transfer card generate | `/cards/:id/transfert/code/generate` | GET | Génère un code de transfert pour la carte |
-| Transfer card update | `/cards/:id/transfert/code/update` | PUT | Mise à jour de la propriété de la carte       |
-| Transfer card code | `/cards/:id/transfert/code` | GET | Mise à jour de la propriété de la carte |
 | Transfer card delete code | `/cards/:id/transfert/code/delete` | DELETE | Suppression du code de transfert de la carte |
 | Reward | `/reward/` | POST | Demande s'il y a une récompense |
 | Reward opening | `/reward/opening` | PUT | Mise à jour de la récompense (ouverture) |
