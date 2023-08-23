@@ -714,14 +714,23 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 
 `/collection`
 </th>
+<th>
+
+</th>
 </tr>
 <tr>
 <td>Description</td>
 <td>Permet de récupérer la liste de toutes les cartes possédées par l'utilisateur</td>
+<td>
+
+</td>
 </tr>
 <tr>
 <td>Conditions</td>
 <td>Token existant et valide</td>
+<td>
+
+</td>
 </tr>
 <tr>
 <td>Paramètres</td>
@@ -732,6 +741,9 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
   "token": "<valid auth token>"
 }
 ```
+</td>
+<td>
+
 </td>
 </tr>
 <tr>
@@ -796,10 +808,16 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 }
 ```
 </td>
+<td>
+
+</td>
 </tr>
 <tr>
 <td>Echec</td>
 <td>N/A</td>
+<td>
+
+</td>
 </tr>
 </table>
 
@@ -1267,6 +1285,160 @@ voir `/collection`
 </tr>
 </table>
 
+## Pack de récompense
+
+### Vérification du statut du pack 
+
+<table>
+<tr>
+<th>GET</th>
+<th>
+
+`/reward/status`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Permet de vérifier le statut du pack de récompense.</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>
+
+* Token existant et valide 
+</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>
+
+```json
+{
+  "token": "<valid auth token>"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+```json
+{
+  "success": true,
+  "status": 200,
+  "error": null,
+  "message": "success",
+  "content":
+  {
+    "is_available": true/false,
+    "next_opening": "<next opening timestamp>"
+  }
+}
+```
+</td>
+</tr>
+<tr>
+<td>Echec</td>
+<td>N/A</td>
+</tr>
+</table>
+
+### Ouverture du pack
+
+<table>
+<tr>
+<th>POST</th>
+<th>
+
+`/reward/open`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Permet d'ouvrir le pack de récompenses</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>
+
+* Token existant et valide 
+* Pack disponible à l'ouverture
+</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>
+
+```json
+{
+  "token": "<valid auth token>"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+```json
+{
+  "success": true,
+  "status": 200,
+  "error": null,
+  "message": "success",
+  "content":
+  {
+    "cards": 
+    [
+      {
+        "id": "<card_id>",
+        "name": "<figure_name>",
+        "description": "<card_description>",
+        "code": "<card_code>",
+        "birth": "<birth_year>",
+        "death": "<death_year>",
+        "img": "<image_path>",
+        "is_new": true/false,
+        "is_gold": true/false,
+        "category":
+        {
+          "id": "<category_id>",
+          "name": "<category_name>"
+        },
+        "country":
+        {
+          "id": "<country_id>",
+          "name": "<country_name>"
+        }
+      },
+      {
+        ...
+      }
+    ]
+  }
+}
+```
+</td>
+</tr>
+<tr>
+<td>Echec</td>
+<td>
+
+```json
+{
+  "success": false,
+  "status": 400,
+  "error": "BAD REQUEST",
+  "message": "Pack is not available yet"
+}
+```
+</td>
+</tr>
+</table>
+
+## Partage des cartes
+
 ### Récupération du statut de partage d'une carte
 
 <table>
@@ -1491,6 +1663,70 @@ L'attribut `is_more_shareable` décrit si au moins une carte peut encore activer
   "message": "
     * Invalid entity ID
     * Card is not shared "
+}
+```
+</td>
+</tr>
+</table>
+
+### Utilisation d'un code de partage
+
+<table>
+<tr>
+<th>POST</th>
+<th>
+
+`/card/activate`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Permet l'utilisation d'un code de partage pour initier le transfert d'une carte</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>
+
+* Token existant et valide 
+* Code de partage valide
+</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>
+
+```json
+{
+  "token": "<valid auth token>",
+  "code": "<valid share code>"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+```json
+{
+  "success": true,
+  "status": 200,
+  "error": null,
+  "message": "card activated successfully"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Echec</td>
+<td>
+
+```json
+{
+  "success": false,
+  "status": 400,
+  "error": "BAD REQUEST",
+  "message": "Invalid share code"
 }
 ```
 </td>
