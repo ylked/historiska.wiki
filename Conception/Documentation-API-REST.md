@@ -59,8 +59,9 @@
 ```json
 {
   "success": false,
-  "message": "...",
-  ...
+  "status": 4xx,
+  "error": "status code title",
+  "message": "error description"
 }
 ```
 </td>
