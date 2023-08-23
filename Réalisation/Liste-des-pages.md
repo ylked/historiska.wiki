@@ -1,0 +1,9 @@
+- Accueil => Home
+- Récompense => Reward
+- Login => Login
+- Register => Register
+- Collection => Collection
+- Entrer code => Code
+- Profil utilisateur => Account
+- 404 => NotFound
+- Classement des joueurs => Ranking
