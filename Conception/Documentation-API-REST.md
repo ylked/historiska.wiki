@@ -468,7 +468,8 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
   "content":
   {
     "username": "<username>",
-    "email": "<email>"
+    "email": "<email>",
+    "is_verified": true/false
   },
 }
 ```
