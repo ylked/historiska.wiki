@@ -315,7 +315,7 @@ Exemple :
 <td>Réussite</td>
 <td>
 
-```
+```json
 {
   "success": true,
   "status": 200,
