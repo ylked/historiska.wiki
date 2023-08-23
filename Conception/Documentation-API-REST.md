@@ -443,7 +443,7 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 </tr>
 </table>
 
-### Renvoi de l'e-mail de confirmation 
+### Renvoi de l'e-mail de confirmation
 
 <table>
 <tr>
@@ -461,8 +461,8 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 <td>Conditions</td>
 <td>
 
-* Token existant et valide 
-* Compte pas encore activé 
+* Token existant et valide
+* Compte pas encore activé
 * Dernier e-mail envoyé il y a plus de 2 minutes
 </td>
 </tr>
@@ -509,7 +509,7 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 </tr>
 </table>
 
-### Mot de passe oublié 
+### Mot de passe oublié
 
 <table>
 <tr>
@@ -525,7 +525,13 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 </tr>
 <tr>
 <td>Conditions</td>
-<td>Aucune (Pour plus de sécurité, le serveur renvoie 200 dans tous les cas)</td>
+<td>
+
+* E-mail ou nom d'utilisateur valide 
+* Dernier e-mail de récupération envoyé il y a plus de 2 minutes
+
+ **(Pour plus de sécurité, le serveur renvoie `200 SUCCESS` dans tous les cas)**
+</td>
 </tr>
 <tr>
 <td>Paramètres</td>
@@ -555,6 +561,74 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 <tr>
 <td>Echec</td>
 <td>N/A</td>
+</tr>
+</table>
+
+### Récupération du compte
+
+<table>
+<tr>
+<th>POST</th>
+<th>
+
+`/recover`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Permet de changer son mot de passe en cas d'oubli via un code temporaire précédemment envoyé par e-mail</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>
+
+* Code de récupération existant et valide (**expiration après 15 minutes**)
+* Nouveau mot de passe fort
+* Nouveau mot de passe différent du précédent
+</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>
+
+```json
+{
+  "token": "<temporary recovery token>",
+  "password": "<new password>"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+```json
+{
+  "success": true,
+  "status": 200,
+  "error": null,
+  "message": "password successfully reset"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Echec</td>
+<td>
+
+```json
+{
+  "success": false,
+  "status": 403,
+  "error": "FORBIDDEN",
+  "message": " 
+    * New password contains forbidden characters /
+    * New password is too weak /
+    * New password must be different than current one "
+}
+```
+</td>
 </tr>
 </table>
 
@@ -802,7 +876,7 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
   "success": true,
   "status": 200,
   "error": null,
-  "message": "username successfully updated"
+  "message": "password successfully updated"
 }
 ```
 </td>
@@ -814,8 +888,8 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 ```json
 {
   "success": false,
-  "status": 400,
-  "error": "BAD REQUEST",
+  "status": 403,
+  "error": "FORBIDDEN",
   "message": " 
     * New password contains forbidden characters /
     * New password is too weak /
