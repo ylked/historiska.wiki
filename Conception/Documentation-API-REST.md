@@ -1,3 +1,5 @@
+[[_TOC_]]
+
 ## Exemple
 
 <table>
@@ -611,12 +613,90 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 }
 ```
 
-```
+```plaintext
 {
   "success": false,
   "status": 401,
   "error": "UNAUTHORIZED",
   "message": "Account must be verified to change username"
+}
+```
+</td>
+</tr>
+</table>
+
+### Mise à jour du mot de passe
+
+<table>
+<tr>
+<th>POST</th>
+<th>
+
+`/account/update/password`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Permet de mettre à jour le mot de passe de l'utilisateur.</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>
+
+* Nouveau mot de passe fort
+* Nouveau mot de passe différent du précédent
+* <span dir="">Token existant et valide</span>
+* <span dir="">Adresse e-mail vérifiée</span>
+</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>
+
+```json
+{
+  "token": "<valid auth token>",
+  "password": "<new password>"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+```json
+{
+  "success": true,
+  "status": 200,
+  "error": null,
+  "message": "username successfully updated"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Echec</td>
+<td>
+
+```json
+{
+  "success": false,
+  "status": 401,
+  "error": "UNAUTHORIZED",
+  "message": "Account must be verified to change username"
+}
+```
+
+```json
+{
+  "success": false,
+  "status": 400,
+  "error": "BAD REQUEST",
+  "message": " 
+    * New password contains forbidden characters /
+    * New password is too weak /
+    * New password must be different than current one "
 }
 ```
 </td>
