@@ -375,7 +375,7 @@
 </tr>
 <tr>
 <td>Conditions</td>
-<td>Le compte doit ne pas avoir été vérifié. </td>
+<td>Le compte doit ne pas avoir été vérifié.</td>
 </tr>
 <tr>
 <td>Paramètres</td>
@@ -404,9 +404,7 @@
   "success": false,
   "status": 400,
   "error": "BAD REQUEST",
-  "message": "
-    * Account already verified
-    * Invalid verification code"
+  "message": "Invalid verification code"
 }
 ```
 </td>
