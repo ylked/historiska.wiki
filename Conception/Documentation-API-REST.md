@@ -72,7 +72,7 @@ Exemple :
 </tr>
 <tr>
 <td>Description</td>
-<td>Génération d'un nouveau token d'authentification. </td>
+<td>Génération d'un nouveau token d'authentification.</td>
 </tr>
 <tr>
 <td>Conditions</td>
@@ -135,7 +135,7 @@ Exemple :
 </tr>
 <tr>
 <td>Conditions</td>
-<td>Token existant et valide. </td>
+<td>Token existant et valide.</td>
 </tr>
 <tr>
 <td>Paramètres</td>
@@ -176,63 +176,11 @@ Exemple :
 </tr>
 </table>
 
-<table>
-  <tr>
-    <th>POST</th>
-    <th>`/register`</th>
-  </tr>
+| POST | `/register` |
+|------|-------------|
+| Description | Inscription à l'application. |
+| Conditions | Aucune. |
+| Paramètres | ```json { "username": "", "email": "" } ``` |
+| Réussite | ```json { "success": true, "status": 200 } ``` |
+| Echec | ```json { "success": false, "status": 400, "error": "BAD REQUEST", "message": "\* Username already taken / \* Username contains forbidden characters / \* E-mail format is invalid / \* Password is too weak / \* Password contains forbidden characters" } ``` |
 
-  <tr>
-    <td>Description</td>
-    <td>Inscription à l'application.</td>
-  </tr>
-
-  <tr>
-    <td>Conditions</td>
-    <td>Aucune.</td>
-  </tr>
-
-  <tr>
-    <td>Paramètres</td>
-    <td>
-      ```json
-      {
-        "username": "<username>",
-        "email": "<valid e-mail",
-        "password": "<password>"
-      }
-      ```
-    </td>
-  </tr>
-
-  <tr>
-    <td>Réussite</td>
-    <td>
-      ```json
-      {
-        "success": true,
-        "status": 200
-      }
-      ```
-    </td>
-  </tr>
-
-  <tr>
-    <td>Echec</td>
-    <td>
-      ```json
-      {
-        "success": false,
-        "status": 400,
-        "error": "BAD REQUEST",
-        "message": 
-          "* Username already taken / 
-           * Username contains forbidden characters / 
-           * E-mail format is invalid /
-           * Password is too weak / 
-           * Password contains forbidden characters"
-      }
-      ```
-    </td>
-  </tr>
-</table>
