@@ -72,17 +72,30 @@
 
 ## Authentification des requêtes
 
-Sur les endpoints sécurisés, il est nécessaire de fournir un token d'authentification valable. Celui-ci peut être obtenu sur `/login` à l'aide des informations d'authentification classiques (nom d'utilisateur/e-mail + mot de passe). 
+Sur les endpoints sécurisés, il est nécessaire de fournir un token d'authentification valable. Celui-ci peut être obtenu sur `/login` à l'aide des informations d'authentification classiques (nom d'utilisateur/e-mail + mot de passe).
 
-Les tokens d'authentification expirent après **120 minutes**. 
+Les tokens d'authentification expirent après **120 minutes**.
 
 Ce token est fourni dans le payload de paramètres à l'attribut `token`. Si le token n'est pas/plus valable, le serveur répond avec le code `401 UNAUTHORIZED`. Il est alors nécessaire de se reconnecter. 
+
+### Payload en cas de token invalide 
+
+```json
+{
+  "success": false,
+  "status": 401,
+  "error": "UNAUTHORIZED",
+  "message": "Invalid token"
+}
+```
+
+Pour des raisons de simplification, les cas d'échec dû au token invalide ne sont pas précisés dans la documentation ci-dessous. 
 
 ## Inscription et authentification
 
 ### Connexion
 
-La connexion permet d'obtenir un nouveau token d'authentification afin d'effectuer des requêtes sur les endpoints _sécurisés_ (qui nécessitent une connexion valide). 
+La connexion permet d'obtenir un nouveau token d'authentification afin d'effectuer des requêtes sur les endpoints _sécurisés_ (qui nécessitent une connexion valide).
 
 <table>
 <tr>
@@ -418,6 +431,62 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 }
 ```
 </td>
+</tr>
+</table>
+
+## Gestion du compte
+
+### Récupération des informations de l'utilisateur 
+
+<table>
+<tr>
+<th>GET</th>
+<th>
+
+`/account/get`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Permet de récupérer le nom d'utilisateur et l'e-mail d'un utilisateur</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>Aucune</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>
+
+```json
+{
+  "token": "<valid auth token>"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+```json
+{
+  "success": true,
+  "status": 200,
+  "error": null,
+  "message": "success",
+  "content":
+  {
+    "username": "<username>",
+    "email": "<email>"
+  },
+}
+```
+</td>
+</tr>
+<tr>
+<td>Echec</td>
+<td>N/A</td>
 </tr>
 </table>
 
