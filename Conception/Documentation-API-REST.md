@@ -1377,6 +1377,7 @@ voir `/collection`
 <td>
 
 * Token existant et valide
+* Compte activé
 * Pack disponible à l'ouverture
 </td>
 </tr>
@@ -1444,7 +1445,9 @@ voir `/collection`
   "success": false,
   "status": 403,
   "error": "FORBIDDEN",
-  "message": "Pack is not available yet"
+  "message": "
+    * Pack is not available yet
+    * Account has not been activated yet. Please confirm your e-mail address. "
 }
 ```
 </td>
@@ -1562,6 +1565,7 @@ L'attribut `is_more_shareable` décrit si au moins une carte peut encore activer
 <td>
 
 * Token existant et valide
+* Compte activé
 * Identifiant d'entité valide
 * Entité possédée
 * Carte encore partageable
@@ -1617,7 +1621,8 @@ L'attribut `is_more_shareable` décrit si au moins une carte peut encore activer
   "error": "FORBIDDEN",
   "message": "
     * Card is not shareable
-    * Card is already shared "
+    * Card is already shared 
+    * Account has not been activated yet. Please confirm your e-mail address "
 }
 ```
 </td>
@@ -1643,6 +1648,7 @@ L'attribut `is_more_shareable` décrit si au moins une carte peut encore activer
 <td>
 
 * Token existant et valide
+* Compte activé
 * Identifiant d'entité valide
 * Entité possédée
 * Partage activé
@@ -1682,7 +1688,9 @@ L'attribut `is_more_shareable` décrit si au moins une carte peut encore activer
   "success": false,
   "status": 403,
   "error": "FORBIDDEN",
-  "message": "Card is not shared"
+  "message": "
+    * Card is not shared
+    * Account has not been activated yet. Please confirm your e-mail address" 
 }
 ```
 
@@ -1717,6 +1725,7 @@ L'attribut `is_more_shareable` décrit si au moins une carte peut encore activer
 <td>
 
 * Token existant et valide
+* Compte activé
 * Code de partage valide
 </td>
 </tr>
@@ -1756,6 +1765,15 @@ L'attribut `is_more_shareable` décrit si au moins une carte peut encore activer
   "status": 404,
   "error": "NOT FOUND",
   "message": "Invalid share code"
+}
+```
+
+```json
+{
+  "success": false,
+  "status": 403,
+  "error": "FORBIDDEN",
+  "message": "Account has not been activated yet. Please confirm your e-mail address"
 }
 ```
 </td>
