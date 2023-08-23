@@ -80,7 +80,9 @@ Les tokens d'authentification expirent après **120 minutes**.
 
 Ce token est fourni dans le payload de paramètres à l'attribut `token`. Si le token n'est pas/plus valable, le serveur répond avec le code `401 UNAUTHORIZED`. Il est alors nécessaire de se reconnecter.
 
-### Payload en cas de token invalide
+## Code d'erreurs communs
+
+### Réponse en cas de token invalide
 
 ```json
 {
@@ -92,6 +94,21 @@ Ce token est fourni dans le payload de paramètres à l'attribut `token`. Si le 
 ```
 
 Pour des raisons de simplification, les cas d'échec dû au token invalide ne sont pas précisés dans la documentation ci-dessous.
+
+### Réponse en cas de paramètre manquants ou payload malformé
+
+Si un paramètre requis est manquant ou si le payload est malformé (par exemple JSON invalide), le serveur renvoie le code `400 BAD REQUEST`.
+
+```
+{
+  "success": false,
+  "status": 400,
+  "error": "BAD REQUEST",
+  "message": "
+    * Invalid JSON 
+    * Missing required parameter <param> "
+}
+```
 
 ## Inscription et authentification
 
@@ -678,7 +695,6 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 <tr>
 <td>Echec</td>
 <td>
-
 
 ```json
 {
