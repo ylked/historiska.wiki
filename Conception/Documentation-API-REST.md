@@ -70,9 +70,19 @@
 
 ---
 
+## Authentification des requêtes
+
+Sur les endpoints sécurisés, il est nécessaire de fournir un token d'authentification valable. Celui-ci peut être obtenu sur `/login` à l'aide des informations d'authentification classiques (nom d'utilisateur/e-mail + mot de passe). 
+
+Les tokens d'authentification expirent après **120 minutes**. 
+
+Ce token est fourni dans le payload de paramètres à l'attribut `token`. Si le token n'est pas/plus valable, le serveur répond avec le code `401 UNAUTHORIZED`. Il est alors nécessaire de se reconnecter. 
+
 ## Inscription et authentification
 
 ### Connexion
+
+La connexion permet d'obtenir un nouveau token d'authentification afin d'effectuer des requêtes sur les endpoints _sécurisés_ (qui nécessitent une connexion valide). 
 
 <table>
 <tr>
