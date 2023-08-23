@@ -480,3 +480,135 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 </tr>
 </table>
 
+### Mise à jour de l'adresse e-mail
+
+<table>
+<tr>
+<th>POST</th>
+<th>
+
+`/account/update/email`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Permet de modifier l'adresse e-mail de l'utilisateur.</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>
+
+* Nouvel e-mail pas encore utilisé
+* Token existant et valide
+</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>
+
+```plaintext
+{
+  "token": "<valid auth token>",
+  "email": "<new e-mail>"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+```json
+{
+  "success": true,
+  "status": 200,
+  "error": null,
+  "message": "e-mail successfully updated"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Echec</td>
+<td>
+
+```json
+{
+  "success": false,
+  "status": 400,
+  "error": "BAD REQUEST",
+  "message": " 
+    * E-mail format is invalid / 
+    * E-mail is already taken "
+}
+```
+</td>
+</tr>
+</table>
+
+### Mise à jour du nom d'utilisateur
+
+<table>
+<tr>
+<th>POST</th>
+<th>
+
+`/account/update/username`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Permet de modifier le nom d'utilisateur.</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>
+
+* Nouveau nom d'utilisateur pas encore utilisé
+* Token existant et valide
+</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>
+
+```plaintext
+{
+  "token": "<valid auth token>",
+  "username": "<new username>"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+```json
+{
+  "success": true,
+  "status": 200,
+  "error": null,
+  "message": "username successfully updated"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Echec</td>
+<td>
+
+```json
+{
+  "success": false,
+  "status": 400,
+  "error": "BAD REQUEST",
+  "message": " 
+    * Username contains forbidden characters / 
+    * Username is already taken "
+}
+```
+</td>
+</tr>
+</table>
+
