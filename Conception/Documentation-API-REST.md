@@ -567,6 +567,7 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 
 * Nouveau nom d'utilisateur pas encore utilisé
 * Token existant et valide
+* Adresse e-mail vérifiée
 </td>
 </tr>
 <tr>
@@ -607,6 +608,15 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
   "message": " 
     * Username contains forbidden characters / 
     * Username is already taken "
+}
+```
+
+```
+{
+  "success": false,
+  "status": 401,
+  "error": "UNAUTHORIZED",
+  "message": "Account must be verified to change username"
 }
 ```
 </td>
