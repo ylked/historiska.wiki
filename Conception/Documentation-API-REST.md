@@ -1757,3 +1757,6 @@ L'attribut `is_more_shareable` décrit si au moins une carte peut encore activer
 </tr>
 </table>
 
+## Classement des joueurs 
+
+TODO 
