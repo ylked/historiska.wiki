@@ -206,6 +206,7 @@ Exemple :
 ```json
 {
   "username": "",
+  "email": "",
   "password": ""
 }
 ```
@@ -275,22 +276,62 @@ Exemple :
   "success": true,
   "status": 200,
   "error": null,
-  "message": "The username {username} does/doesn't exist",
+  "message": "The username {username} is/isn't available.",
   "content":
   {
-    "is_existing": true/false
+    "is_available": true/false
   }
 }
 ```
 </td>
 </tr>
 <tr>
+<td>Echec</td>
+<td>N/A</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>GET</th>
+<th>
+
+`/availability/email/{email}`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Vérifie si l'adresse e-mail spécifiée est déjà utilisée par un autre compte. Utile au moment de l'inscription.</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>Aucune.</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>Aucun.</td>
+</tr>
+<tr>
+<td>Réussite</td>
 <td>
 
+```
+{
+  "success": true,
+  "status": 200,
+  "error": null,
+  "message": "The e-mail {email} is/isn't available.",
+  "content":
+  {
+    "is_available": true/false
+  }
+}
+```
 </td>
-<td>
-
-</td>
+</tr>
+<tr>
+<td>Echec</td>
+<td>N/A</td>
 </tr>
 </table>
 
