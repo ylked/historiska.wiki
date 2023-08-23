@@ -417,8 +417,8 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 ```json
 {
   "success": false,
-  "status": 400,
-  "error": "BAD REQUEST",
+  "status": 404,
+  "error": "NOT FOUND",
   "message": "Invalid verification code"
 }
 ```
@@ -1224,8 +1224,8 @@ voir `/collection`
 ```json
 {
   "success": false,
-  "status": 400,
-  "error": "BAD REQUEST",
+  "status": 404,
+  "error": "NOT FOUND",
   "message": "Invalid country ID"
 }
 ```
@@ -1276,8 +1276,8 @@ voir `/collection`
 ```json
 {
   "success": false,
-  "status": 400,
-  "error": "BAD REQUEST",
+  "status": 404,
+  "error": "NOT FOUND",
   "message": "Invalid continent ID"
 }
 ```
@@ -1428,8 +1428,8 @@ voir `/collection`
 ```json
 {
   "success": false,
-  "status": 400,
-  "error": "BAD REQUEST",
+  "status": 403,
+  "error": "FORBIDDEN",
   "message": "Pack is not available yet"
 }
 ```
@@ -1509,8 +1509,8 @@ voir `/collection`
 ```json
 {
   "success": false,
-  "status": 400,
-  "error": "BAD REQUEST",
+  "status": 404,
+  "error": "NOT FOUND",
   "message": "Invalid card ID"
 }
 ```
@@ -1590,10 +1590,18 @@ L'attribut `is_more_shareable` décrit si au moins une carte peut encore activer
 ```json
 {
   "success": false,
-  "status": 400,
-  "error": "BAD REQUEST",
+  "status": 404,
+  "error": "NOT FOUND",
+  "message": "Invalid entity ID"
+}
+```
+
+```json
+{
+  "success": false,
+  "status": 403,
+  "error": "FORBIDDEN",
   "message": "
-    * Invalid entity ID
     * Card is not shareable
     * Card is already shared "
 }
@@ -1658,11 +1666,18 @@ L'attribut `is_more_shareable` décrit si au moins une carte peut encore activer
 ```json
 {
   "success": false,
-  "status": 400,
-  "error": "BAD REQUEST",
-  "message": "
-    * Invalid entity ID
-    * Card is not shared "
+  "status": 403,
+  "error": "FORBIDDEN",
+  "message": "Card is not shared"
+}
+```
+
+```json
+{
+  "success": false,
+  "status": 404,
+  "error": "NOT FOUND",
+  "message": "Invalid entity ID"
 }
 ```
 </td>
@@ -1724,8 +1739,8 @@ L'attribut `is_more_shareable` décrit si au moins une carte peut encore activer
 ```json
 {
   "success": false,
-  "status": 400,
-  "error": "BAD REQUEST",
+  "status": 404,
+  "error": "NOT FOUND",
   "message": "Invalid share code"
 }
 ```
