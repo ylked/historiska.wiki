@@ -866,6 +866,251 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 </tr>
 </table>
 
+### <span dir="">Liste des </span>pays
+
+<table>
+<tr>
+<th>
+
+<div>
+
+<span dir="">GET</span>
+
+</div></th>
+<th>
+
+<div>
+
+`/countries`
+
+</div></th>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<span dir="">Description</span>
+
+</div></td>
+<td>
+
+<div>
+
+<span dir="">Récupère la liste de tous les pays de cartes existantes.</span>
+
+</div></td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<span dir="">Conditions</span>
+
+</div></td>
+<td>
+
+<div>
+
+<span dir="">Token existant et valide</span>
+
+</div></td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<span dir="">Paramètres</span>
+
+</div></td>
+<td>
+
+<div>
+
+```json
+{ 
+  "token": "<valid auth token>" 
+}
+```
+
+</div></td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<span dir="">Réussite</span>
+
+</div></td>
+<td>
+
+```json
+{
+  "success": true,
+  "status": 200,
+  "error": null,
+  "message": "success",
+  "content":
+  {
+    "countries":
+    [
+      {
+        "id": "<country_id>",
+        "name": "<country_name>",
+        "owned_qty": "<qty of cards owned of this country>",
+        "total_qty": "<qty of cards in total in this country>",
+        "completion_percent": "<percentage of completion of this country>"
+        "continent":
+        {
+          "id": "<continent_id>",
+          "name": "<continent_name>"
+        },
+      },
+      ...
+    ]
+  }
+}
+```
+</td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<span dir="">Echec</span>
+
+</div></td>
+<td>
+
+<div>
+
+<span dir="">N/A</span>
+
+</div></td>
+</tr>
+</table>
+
+### <span dir="">Liste des </span>continents
+
+<table>
+<tr>
+<th>
+
+<div>
+
+<span dir="">GET</span>
+
+</div></th>
+<th>
+
+`/continents`
+</th>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<span dir="">Description</span>
+
+</div></td>
+<td>
+
+<div>
+
+<span dir="">Récupère la liste de tousles continents de cartes existantes.</span>
+
+</div></td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<span dir="">Conditions</span>
+
+</div></td>
+<td>
+
+<div>
+
+<span dir="">Token existant et valide</span>
+
+</div></td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<span dir="">Paramètres</span>
+
+</div></td>
+<td>
+
+```json
+{ 
+  "token": "<valid auth token>" 
+}
+```
+</td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<span dir="">Réussite</span>
+
+</div></td>
+<td>
+
+```json
+{
+  "success": true,
+  "status": 200,
+  "error": null,
+  "message": "success",
+  "content":
+  {
+    "continents":
+    [
+      {
+        "id": "<continent_id>",
+        "name": "<continent_name>",
+        "owned_qty": "<qty of cards owned of this continent>",
+        "total_qty": "<qty of cards in total in this continent>",
+        "completion_percent": "<percentage of completion of this continent>"
+      },
+      ...
+    ]
+  }
+}
+```
+</td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<span dir="">Echec</span>
+
+</div></td>
+<td>
+
+<div>
+
+<span dir="">N/A</span>
+
+</div></td>
+</tr>
+</table>
+
 ### Liste des cartes possédées dans une catégorie en particulier
 
 <table>
@@ -918,7 +1163,7 @@ voir `/collection`
 </tr>
 </table>
 
-### Liste des cartes possédées dans un pays en particulier 
+### Liste des cartes possédées dans un pays en particulier
 
 <table>
 <tr>
