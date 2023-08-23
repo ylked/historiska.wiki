@@ -98,9 +98,14 @@ Exemple :
 {
   "success": true,
   "status": 200,
-  "token": "<new api token>",
-  "expires_at": "<expiration timestamp>",
-  "verified": <true>/<false>
+  "error": null
+  "message": "Login successful. New auth token has been issued."
+  "content":
+  {
+    "token": "<new api token>",
+    "expires_at": "<expiration timestamp>",
+    "verified": <true>/<false>
+  }
 }
 ```
 </td>
@@ -155,7 +160,9 @@ Exemple :
 ```json
 {
   "success": true
-  "status": 200
+  "status": 200, 
+  "error": null,
+  "message": "Logout successful"
 }
 ```
 </td>
@@ -179,10 +186,10 @@ Exemple :
 <table>
 <tr>
 <th>POST</th>
-<td>
+<th>
 
 `/register`
-</td>
+</th>
 </tr>
 <tr>
 <td>Description</td>
@@ -195,7 +202,6 @@ Exemple :
 <tr>
 <td>Paramètres</td>
 <td>
-
 
 ```json
 {
@@ -212,7 +218,9 @@ Exemple :
 ```json
 {
   "success": true,
-  "status": 200
+  "status": 200,
+  "error": null,
+  "message": "The account has been successfully created"
 }
 ```
 </td>
@@ -234,6 +242,54 @@ Exemple :
     * Password contains forbidden characters"
 }
 ```
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>GET</th>
+<th>
+
+`/availability/username/{username}`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Vérifie si le nom d'utilisateur spécifié est déjà utilisé par un autre compte. Utile au moment de l'inscription.</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>Aucune.</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>Aucun.</td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+```json
+{
+  "success": true,
+  "status": 200,
+  "error": null,
+  "message": "The username {username} does/doesn't exist",
+  "content":
+  {
+    "is_existing": true/false
+  }
+}
+```
+</td>
+</tr>
+<tr>
+<td>
+
+</td>
+<td>
+
 </td>
 </tr>
 </table>
