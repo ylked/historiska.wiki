@@ -866,3 +866,159 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 </tr>
 </table>
 
+### Liste des cartes possédées dans une catégorie en particulier
+
+<table>
+<tr>
+<th>GET</th>
+<th>
+
+`/collection/filter/category/{category_id}`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Permet d'obtenir la liste des cartes possédées dans une catégorie en particulier</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>Token existant et valide</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>
+
+```json
+{
+  "token": "<valid auth token>"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+voir `/collection`
+</td>
+</tr>
+<tr>
+<td>Echec</td>
+<td>
+
+```json
+{
+  "success": false,
+  "status": 400,
+  "error": "BAD REQUEST",
+  "message": "Invalid category ID"
+}
+```
+</td>
+</tr>
+</table>
+
+### Liste des cartes possédées dans un pays en particulier 
+
+<table>
+<tr>
+<th>GET</th>
+<th>
+
+`/collection/filter/country/{country_id}`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Permet d'obtenir la liste des cartes possédées dans un pays en particulier</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>Token existant et valide</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>
+
+```json
+{
+  "token": "<valid auth token>"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+<span dir="">voir `/collection`</span>
+</td>
+</tr>
+<tr>
+<td>Echec</td>
+<td>
+
+```json
+{
+  "success": false,
+  "status": 400,
+  "error": "BAD REQUEST",
+  "message": "Invalid country ID"
+}
+```
+</td>
+</tr>
+</table>
+
+### Liste des cartes possédées dans un continent en particulier
+
+<table>
+<tr>
+<th>GET</th>
+<th>
+
+`/collection/filter/continent/{continent_id}`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Permet d'obtenir la liste des cartes possédées dans un continent en particulier</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>Token existant et valide</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>
+
+```json
+{
+  "token": "<valid auth token>"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+<span dir="">voir `/collection`</span>
+</td>
+</tr>
+<tr>
+<td>Echec</td>
+<td>
+
+```json
+{
+  "success": false,
+  "status": 400,
+  "error": "BAD REQUEST",
+  "message": "Invalid continent ID"
+}
+```
+</td>
+</tr>
+</table>
+
