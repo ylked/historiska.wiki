@@ -99,7 +99,8 @@ Exemple :
   "success": true,
   "status": 200,
   "token": "<new api token>",
-  "expires_at": "<expiration timestamp>"
+  "expires_at": "<expiration timestamp>",
+  "verified": <true>/<false>
 }
 ```
 </td>
@@ -175,3 +176,63 @@ Exemple :
 </tr>
 </table>
 
+<table>
+  <tr>
+    <th>POST</th>
+    <th>`/register`</th>
+  </tr>
+
+  <tr>
+    <td>Description</td>
+    <td>Inscription à l'application.</td>
+  </tr>
+
+  <tr>
+    <td>Conditions</td>
+    <td>Aucune.</td>
+  </tr>
+
+  <tr>
+    <td>Paramètres</td>
+    <td>
+      ```json
+      {
+        "username": "<username>",
+        "email": "<valid e-mail",
+        "password": "<password>"
+      }
+      ```
+    </td>
+  </tr>
+
+  <tr>
+    <td>Réussite</td>
+    <td>
+      ```json
+      {
+        "success": true,
+        "status": 200
+      }
+      ```
+    </td>
+  </tr>
+
+  <tr>
+    <td>Echec</td>
+    <td>
+      ```json
+      {
+        "success": false,
+        "status": 400,
+        "error": "BAD REQUEST",
+        "message": 
+          "* Username already taken / 
+           * Username contains forbidden characters / 
+           * E-mail format is invalid /
+           * Password is too weak / 
+           * Password contains forbidden characters"
+      }
+      ```
+    </td>
+  </tr>
+</table>
