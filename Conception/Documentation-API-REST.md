@@ -684,7 +684,7 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
   "success": false,
   "status": 401,
   "error": "UNAUTHORIZED",
-  "message": "Account must be verified to change username"
+  "message": "Account must be verified to change password"
 }
 ```
 
