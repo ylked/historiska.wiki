@@ -616,8 +616,8 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 ```plaintext
 {
   "success": false,
-  "status": 401,
-  "error": "UNAUTHORIZED",
+  "status": 403,
+  "error": "FORBIDDEN",
   "message": "Account must be verified to change username"
 }
 ```
@@ -682,8 +682,8 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 ```json
 {
   "success": false,
-  "status": 401,
-  "error": "UNAUTHORIZED",
+  "status": 403,
+  "error": "FORBIDDEN",
   "message": "Account must be verified to change password"
 }
 ```
@@ -1287,7 +1287,7 @@ voir `/collection`
 
 ## Pack de récompense
 
-### Vérification du statut du pack 
+### Vérification du statut du pack
 
 <table>
 <tr>
@@ -1305,7 +1305,7 @@ voir `/collection`
 <td>Conditions</td>
 <td>
 
-* Token existant et valide 
+* Token existant et valide
 </td>
 </tr>
 <tr>
@@ -1362,7 +1362,7 @@ voir `/collection`
 <td>Conditions</td>
 <td>
 
-* Token existant et valide 
+* Token existant et valide
 * Pack disponible à l'ouverture
 </td>
 </tr>
@@ -1518,8 +1518,8 @@ voir `/collection`
 ```plaintext
 {
   "success": false,
-  "status": 401,
-  "error": "UNAUTHORIZED",
+  "status": 403,
+  "error": "FORBIDDEN",
   "message": "You do not possess this card"
 }
 ```
@@ -1687,7 +1687,7 @@ L'attribut `is_more_shareable` décrit si au moins une carte peut encore activer
 <td>Conditions</td>
 <td>
 
-* Token existant et valide 
+* Token existant et valide
 * Code de partage valide
 </td>
 </tr>
