@@ -703,3 +703,103 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 </tr>
 </table>
 
+## Collection de cartes
+
+### Liste des cartes possédées
+
+<table>
+<tr>
+<th>GET</th>
+<th>
+
+`/collection`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Permet de récupérer la liste de toutes les cartes possédées par l'utilisateur</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>Token existant et valide </td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>
+
+```json
+{
+  "token": "<valid auth token>"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+```json
+{
+  "success": true,
+  "status": 200,
+  "error": null,
+  "message": "success",
+  "content":
+  {
+    "cards": 
+    [
+      {
+        "id": "<card_id>",
+        "quantity": {card_quantity},
+        "name": "<figure_name>",
+        "description": "<card_description>",
+        "code": "<card_code>",
+        "birth": "<birth_year>",
+        "death": "<death_year>",
+        "img": "<image_path>",
+        "category":
+        {
+          "id": "<category_id>",
+          "name": "<category_name>"
+        },
+        "country":
+        {
+          "id": "<country_id>",
+          "name": "<country_name>"
+        }
+      },
+      {
+        ...
+      }
+    ],
+    "entities":
+    {
+      "<card_id_1>":
+      [
+        {
+          "entity_id": "<card_entity_id>",
+          "is_shared": true/false,
+          "share_code": "<share_code> or null",
+          "is_gold": true/false  
+        },
+        {
+          ...
+        }
+      ],
+      "<card_id_2>":
+      [
+        ...
+      ],
+      ...
+    }
+  }
+}
+```
+</td>
+</tr>
+<tr>
+<td>Echec</td>
+<td>N/A</td>
+</tr>
+</table>
+
