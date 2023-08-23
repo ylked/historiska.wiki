@@ -787,6 +787,11 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
         {
           "id": "<country_id>",
           "name": "<country_name>"
+        }, 
+        "continent":
+        {
+          "id": "<continent_id>",
+          "name": "<continent_name>"
         }
       },
       {
@@ -1757,6 +1762,6 @@ L'attribut `is_more_shareable` décrit si au moins une carte peut encore activer
 </tr>
 </table>
 
-## Classement des joueurs 
+## Classement des joueurs
 
-TODO 
+TODO
