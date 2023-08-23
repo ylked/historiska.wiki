@@ -1267,7 +1267,7 @@ voir `/collection`
 </tr>
 </table>
 
-### Récupération du statut de partage d'une carte 
+### Récupération du statut de partage d'une carte
 
 <table>
 <tr>
@@ -1343,7 +1343,7 @@ voir `/collection`
 }
 ```
 
-```
+```plaintext
 {
   "success": false,
   "status": 401,
@@ -1355,4 +1355,24 @@ voir `/collection`
 </tr>
 </table>
 
-L'attribut `is_more_shareable` décrit si au moins une carte peut encore activer le partage, en plus de ceux qui sont déjà en cours de partage. En l'occurrence, l'attribut est à `true` si au moins deux entités n'ont pas le partage activé. 
+L'attribut `is_more_shareable` décrit si au moins une carte peut encore activer le partage, en plus de ceux qui sont déjà en cours de partage. En l'occurrence, l'attribut est à `true` si au moins deux entités n'ont pas le partage activé.
+
+### Activation du partage d'une carte
+
+| POST | `card/share/{entity_id}` |
+|------|--------------------------|
+| Description |  |
+| Conditions |  |
+| Paramètres |  |
+| Réussite |  |
+| Echec |  |
+
+### Désactivation du partage d'une carte
+
+| POST | `card/share/{entity_id}` |
+|------|--------------------------|
+| Description |  |
+| Conditions |  |
+| Paramètres |  |
+| Réussite |  |
+| Echec |  |
