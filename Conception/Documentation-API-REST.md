@@ -95,11 +95,11 @@ Ce token est fourni dans le payload de paramètres à l'attribut `token`. Si le 
 
 Pour des raisons de simplification, les cas d'échec dû au token invalide ne sont pas précisés dans la documentation ci-dessous.
 
-### Réponse en cas de paramètre manquants ou payload malformé
+### Réponse en cas de paramètres manquants ou payload malformé
 
 Si un paramètre requis est manquant ou si le payload est malformé (par exemple JSON invalide), le serveur renvoie le code `400 BAD REQUEST`.
 
-```
+```plaintext
 {
   "success": false,
   "status": 400,
