@@ -527,10 +527,10 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 <td>Conditions</td>
 <td>
 
-* E-mail ou nom d'utilisateur valide 
+* E-mail ou nom d'utilisateur valide
 * Dernier e-mail de récupération envoyé il y a plus de 2 minutes
 
- **(Pour plus de sécurité, le serveur renvoie `200 SUCCESS` dans tous les cas)**
+**(Pour plus de sécurité, le serveur renvoie `200 SUCCESS` dans tous les cas)**
 </td>
 </tr>
 <tr>
@@ -903,6 +903,82 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 
 ## Collection de cartes
 
+### Liste des cartes existantes dans le jeu
+
+<table>
+<tr>
+<th>GET</th>
+<th>
+
+`/list/all`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Permet de récupérer la liste de toutes les cartes existantes dans le jeu</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>Aucune.</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>Aucun.</td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+```json
+{
+  "success": true,
+  "status": 200,
+  "error": null,
+  "message": "success",
+  "content":
+  {
+    "cards": 
+    [
+      {
+        "id": "<card_id>",
+        "quantity": {card_quantity},
+        "name": "<figure_name>",
+        "description": "<card_description>",
+        "code": "<card_code>",
+        "birth": "<birth_year>",
+        "death": "<death_year>",
+        "img": "<image_path>",
+        "category":
+        {
+          "id": "<category_id>",
+          "name": "<category_name>"
+        },
+        "country":
+        {
+          "id": "<country_id>",
+          "name": "<country_name>"
+        }, 
+        "continent":
+        {
+          "id": "<continent_id>",
+          "name": "<continent_name>"
+        }
+      },
+      {
+        ...
+      }
+    ]
+  }
+}
+```
+</td>
+</tr>
+<tr>
+<td>Echec</td>
+<td>N/A</td>
+</tr>
+</table>
+
 ### Liste des cartes possédées
 
 <table>
@@ -912,23 +988,14 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 
 `/collection`
 </th>
-<th>
-
-</th>
 </tr>
 <tr>
 <td>Description</td>
-<td>Permet de récupérer la liste de toutes les cartes possédées par l'utilisateur</td>
-<td>
-
-</td>
+<td>Permet de récupérer la liste de toutes les cartes</td>
 </tr>
 <tr>
 <td>Conditions</td>
 <td>Token existant et valide</td>
-<td>
-
-</td>
 </tr>
 <tr>
 <td>Paramètres</td>
@@ -939,9 +1006,6 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
   "token": "<valid auth token>"
 }
 ```
-</td>
-<td>
-
 </td>
 </tr>
 <tr>
@@ -1011,16 +1075,10 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 }
 ```
 </td>
-<td>
-
-</td>
 </tr>
 <tr>
 <td>Echec</td>
 <td>N/A</td>
-<td>
-
-</td>
 </tr>
 </table>
 
