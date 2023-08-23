@@ -398,7 +398,7 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 <th>POST</th>
 <th>
 
-`/account/verify/{verification_code}`
+`/account/activate/verify/{verification_code}`
 </th>
 </tr>
 <tr>
@@ -440,6 +440,121 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 }
 ```
 </td>
+</tr>
+</table>
+
+### Renvoi de l'e-mail de confirmation 
+
+<table>
+<tr>
+<th>POST</th>
+<th>
+
+`/account/activate/resend`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Permet le renvoi de l'e-mail de confirmation afin d'activer le compte.</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>
+
+* Token existant et valide 
+* Compte pas encore activé 
+* Dernier e-mail envoyé il y a plus de 2 minutes
+</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>
+
+```json
+{
+  "token": "<valid auth token>"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+```json
+{
+  "success": true,
+  "status": 200,
+  "error": null,
+  "message": "e-mail sent successfully"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Echec</td>
+<td>
+
+```json
+{
+  "success": false,
+  "status": 403,
+  "error": "FORBIDDEN",
+  "message": " 
+    * Account already active / 
+    * E-mail sent less than 2 minutes ago "
+}
+```
+</td>
+</tr>
+</table>
+
+### Mot de passe oublié 
+
+<table>
+<tr>
+<th>POST</th>
+<th>
+
+`/forgot`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Permet d'envoyer un e-mail de récupération du mot de passe</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>Aucune (Pour plus de sécurité, le serveur renvoie 200 dans tous les cas)</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>
+
+```json
+{
+  "id": "<username> or <e-mail>"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+```json
+{
+  "success": true,
+  "status": 200,
+  "error": null,
+  "message": "e-mail sent successfully"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Echec</td>
+<td>N/A</td>
 </tr>
 </table>
 
