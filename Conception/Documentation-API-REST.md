@@ -270,8 +270,8 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 ```json
 {
   "success": false,
-  "status": 400,
-  "error": "BAD REQUEST",
+  "status": 403,
+  "error": "FORBIDDEN",
   "message": "
     * Username already taken / 
     * Username contains forbidden characters / 
@@ -538,8 +538,8 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 ```json
 {
   "success": false,
-  "status": 400,
-  "error": "BAD REQUEST",
+  "status": 403,
+  "error": "FORBIDDEN",
   "message": " 
     * E-mail format is invalid / 
     * E-mail is already taken "
@@ -679,14 +679,6 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 <td>Echec</td>
 <td>
 
-```json
-{
-  "success": false,
-  "status": 403,
-  "error": "FORBIDDEN",
-  "message": "Account must be verified to change password"
-}
-```
 
 ```json
 {
@@ -696,7 +688,8 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
   "message": " 
     * New password contains forbidden characters /
     * New password is too weak /
-    * New password must be different than current one "
+    * New password must be different than current one 
+    * Account must be verified to change password "
 }
 ```
 </td>
@@ -1172,8 +1165,8 @@ voir `/collection`
 ```json
 {
   "success": false,
-  "status": 400,
-  "error": "BAD REQUEST",
+  "status": 404,
+  "error": "NOT FOUND",
   "message": "Invalid category ID"
 }
 ```
