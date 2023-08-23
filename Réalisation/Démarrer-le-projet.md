@@ -1,5 +1,3 @@
-# Démarrer le projet
-
 ### Clonage du projet 
 Cloner le projet depuis le lien du [GitLab](https://gitlab-etu.ing.he-arc.ch/isc/2023-24/niveau-3/3281.1-projet-p3-hes-ete-il/gr-4-historiska/historiska), soit en SSH, soit en HTTPS. 
 Depuis un terminal git, se placer dans le répertoire souhaité et entrer la commande :
