@@ -1274,7 +1274,7 @@ voir `/collection`
 <th>GET</th>
 <th>
 
-`/card/status/{card_id}`
+`/card/share/status/{card_id}`
 </th>
 </tr>
 <tr>
@@ -1364,7 +1364,7 @@ L'attribut `is_more_shareable` décrit si au moins une carte peut encore activer
 <th>POST</th>
 <th>
 
-`card/share/{entity_id}`
+`card/share/enable/{entity_id}`
 </th>
 </tr>
 <tr>
@@ -1437,7 +1437,7 @@ L'attribut `is_more_shareable` décrit si au moins une carte peut encore activer
 <th>POST</th>
 <th>
 
-`card/share/{entity_id}`
+`card/share/disable/{entity_id}`
 </th>
 </tr>
 <tr>
