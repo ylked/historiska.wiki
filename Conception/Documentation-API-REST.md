@@ -721,7 +721,7 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 </tr>
 <tr>
 <td>Conditions</td>
-<td>Token existant et valide </td>
+<td>Token existant et valide</td>
 </tr>
 <tr>
 <td>Paramètres</td>
@@ -792,6 +792,69 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
       ],
       ...
     }
+  }
+}
+```
+</td>
+</tr>
+<tr>
+<td>Echec</td>
+<td>N/A</td>
+</tr>
+</table>
+
+### Liste des catégories
+
+<table>
+<tr>
+<th>GET</th>
+<th>
+
+`/categories`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Récupère la liste de toutes les catégories de cartes existantes.</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>Token existant et valide</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>
+
+```json
+{
+  "token": "<valid auth token>"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+```json
+{
+  "success": true,
+  "status": 200,
+  "error": null,
+  "message": "success",
+  "content":
+  {
+    "categories":
+    [
+      {
+        "id": "<category_id>",
+        "name": "<category_name>",
+        "owned_qty": "<qty of cards owned of this category>",
+        "total_qty": "<qty of cards in total in this category>",
+        "completion_percent": "<percentage of completion of this category>"
+      },
+      ...
+    ]
   }
 }
 ```
