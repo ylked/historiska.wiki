@@ -1,4 +1,4 @@
-Exemple :
+## Exemple
 
 <table>
 <tr>
@@ -39,8 +39,15 @@ Exemple :
 ```json
 {
   "success": true,
-  "result1": "...",
-  ...
+  "status": 200,
+  "error": null,
+  "message": "success",
+  "content":
+  {
+    "result1": "value1",
+    "result2": "value2",
+    ...
+  },
 }
 ```
 </td>
@@ -61,6 +68,10 @@ Exemple :
 </table>
 
 ---
+
+## Inscription et authentification
+
+### Connexion
 
 <table>
 <tr>
@@ -105,7 +116,7 @@ Exemple :
     "token": "<new api token>",
     "expires_at": "<expiration timestamp>",
     "verified": <true>/<false>
-  }
+  },
 }
 ```
 </td>
@@ -125,6 +136,8 @@ Exemple :
 </td>
 </tr>
 </table>
+
+### Déconnexion
 
 <table>
 <tr>
@@ -182,6 +195,8 @@ Exemple :
 </td>
 </tr>
 </table>
+
+### Inscription
 
 <table>
 <tr>
@@ -247,6 +262,8 @@ Exemple :
 </tr>
 </table>
 
+### Vérification de la disponibilité de l'e-mail ou du nom d'utilisateur
+
 <table>
 <tr>
 <th>GET</th>
@@ -280,7 +297,7 @@ Exemple :
   "content":
   {
     "is_available": true/false
-  }
+  },
 }
 ```
 </td>
@@ -324,7 +341,7 @@ Exemple :
   "content":
   {
     "is_available": true/false
-  }
+  },
 }
 ```
 </td>
