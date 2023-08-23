@@ -237,7 +237,13 @@
   "success": true,
   "status": 200,
   "error": null,
-  "message": "The account has been successfully created"
+  "message": "The account has been successfully created",
+  "content": 
+  {
+    "token": "<new token>",
+    "expires_at": "<token expiration timestamp>",
+    "verified": false
+  },
 }
 ```
 </td>
@@ -350,6 +356,60 @@
 <tr>
 <td>Echec</td>
 <td>N/A</td>
+</tr>
+</table>
+
+### Activation du compte
+
+<table>
+<tr>
+<th>POST</th>
+<th>
+
+`/account/verify/{verification_code}`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Déclenche la vérification du compte pour confirmer l'adresse e-mail.</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>Le compte doit ne pas avoir été vérifié. </td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>Aucun.</td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+```json
+{
+  "success": true,
+  "status": 200,
+  "error": null,
+  "message": "Account successfully verified"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Echec</td>
+<td>
+
+```json
+{
+  "success": false,
+  "status": 400,
+  "error": "BAD REQUEST",
+  "message": "
+    * Account already verified
+    * Invalid verification code"
+}
+```
+</td>
 </tr>
 </table>
 
