@@ -1359,20 +1359,141 @@ L'attribut `is_more_shareable` décrit si au moins une carte peut encore activer
 
 ### Activation du partage d'une carte
 
-| POST | `card/share/{entity_id}` |
-|------|--------------------------|
-| Description |  |
-| Conditions |  |
-| Paramètres |  |
-| Réussite |  |
-| Echec |  |
+<table>
+<tr>
+<th>POST</th>
+<th>
+
+`card/share/{entity_id}`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Active le partage d'une entité d'une carte</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>
+
+* Token existant et valide
+* Identifiant d'entité valide
+* Entité possédée
+* Carte encore partageable
+* Entité pas encore partagée
+</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>
+
+```json
+{
+  "token": "<valid auth token>"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+```json
+{
+  "success": true,
+  "status": 200,
+  "error": null,
+  "message": "card share enabled",
+  "content":
+  {
+    "code": "<card share code>"
+  }
+}
+```
+</td>
+</tr>
+<tr>
+<td>Echec</td>
+<td>
+
+```json
+{
+  "success": false,
+  "status": 400,
+  "error": "BAD REQUEST",
+  "message": "
+    * Invalid entity ID
+    * Card is not shareable
+    * Card is already shared "
+}
+```
+</td>
+</tr>
+</table>
 
 ### Désactivation du partage d'une carte
 
-| POST | `card/share/{entity_id}` |
-|------|--------------------------|
-| Description |  |
-| Conditions |  |
-| Paramètres |  |
-| Réussite |  |
-| Echec |  |
+<table>
+<tr>
+<th>POST</th>
+<th>
+
+`card/share/{entity_id}`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Active le partage d'une entité d'une carte</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>
+
+* Token existant et valide
+* Identifiant d'entité valide
+* Entité possédée
+* Partage activé
+</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>
+
+```json
+{
+  "token": "<valid auth token>"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+```json
+{
+  "success": true,
+  "status": 200,
+  "error": null,
+  "message": "card share disabled"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Echec</td>
+<td>
+
+```json
+{
+  "success": false,
+  "status": 400,
+  "error": "BAD REQUEST",
+  "message": "
+    * Invalid entity ID
+    * Card is not shared "
+}
+```
+</td>
+</tr>
+</table>
+
