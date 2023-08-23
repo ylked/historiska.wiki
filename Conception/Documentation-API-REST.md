@@ -1267,3 +1267,92 @@ voir `/collection`
 </tr>
 </table>
 
+### Récupération du statut de partage d'une carte 
+
+<table>
+<tr>
+<th>GET</th>
+<th>
+
+`/card/status/{card_id}`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Récupère le statut de partage d'une carte</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>
+
+* Token existant et valide
+* Identifiant de carte valide
+* Carte possédée
+</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>
+
+```json
+{
+  "token": "<valid auth token>"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+```json
+{
+  "success": true,
+  "status": 200,
+  "error": null,
+  "message": "success",
+  "content":
+  {
+    "is_more_shareable": true/false,
+    "entities":
+    [
+      {
+        "id": "<card entity id>",
+        "is_shared": true/false,
+        "code": "<share_code> or null"
+      },
+      {
+        ...
+      }
+    ]
+  }
+}
+```
+</td>
+</tr>
+<tr>
+<td>Echec</td>
+<td>
+
+```json
+{
+  "success": false,
+  "status": 400,
+  "error": "BAD REQUEST",
+  "message": "Invalid card ID"
+}
+```
+
+```
+{
+  "success": false,
+  "status": 401,
+  "error": "UNAUTHORIZED",
+  "message": "You do not possess this card"
+}
+```
+</td>
+</tr>
+</table>
+
+L'attribut `is_more_shareable` décrit si au moins une carte peut encore activer le partage, en plus de ceux qui sont déjà en cours de partage. En l'occurrence, l'attribut est à `true` si au moins deux entités n'ont pas le partage activé. 
