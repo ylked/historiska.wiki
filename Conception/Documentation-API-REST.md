@@ -76,9 +76,9 @@ Sur les endpoints sécurisés, il est nécessaire de fournir un token d'authenti
 
 Les tokens d'authentification expirent après **120 minutes**.
 
-Ce token est fourni dans le payload de paramètres à l'attribut `token`. Si le token n'est pas/plus valable, le serveur répond avec le code `401 UNAUTHORIZED`. Il est alors nécessaire de se reconnecter. 
+Ce token est fourni dans le payload de paramètres à l'attribut `token`. Si le token n'est pas/plus valable, le serveur répond avec le code `401 UNAUTHORIZED`. Il est alors nécessaire de se reconnecter.
 
-### Payload en cas de token invalide 
+### Payload en cas de token invalide
 
 ```json
 {
@@ -89,7 +89,7 @@ Ce token est fourni dans le payload de paramètres à l'attribut `token`. Si le 
 }
 ```
 
-Pour des raisons de simplification, les cas d'échec dû au token invalide ne sont pas précisés dans la documentation ci-dessous. 
+Pour des raisons de simplification, les cas d'échec dû au token invalide ne sont pas précisés dans la documentation ci-dessous.
 
 ## Inscription et authentification
 
@@ -206,17 +206,7 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 </tr>
 <tr>
 <td>Echec</td>
-<td>
-
-```json
-{
-  "success": false,
-  "status": 401,
-  "error": "UNAUTHORIZED",
-  "message": "Invalid token"
-}
-```
-</td>
+<td>N/A</td>
 </tr>
 </table>
 
@@ -436,7 +426,7 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 
 ## Gestion du compte
 
-### Récupération des informations de l'utilisateur 
+### Récupération des informations de l'utilisateur
 
 <table>
 <tr>
@@ -452,7 +442,7 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 </tr>
 <tr>
 <td>Conditions</td>
-<td>Aucune</td>
+<td>Token existant et valide.</td>
 </tr>
 <tr>
 <td>Paramètres</td>
