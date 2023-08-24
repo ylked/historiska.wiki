@@ -553,7 +553,7 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
   "success": true,
   "status": 200,
   "error": null,
-  "message": "e-mail sent successfully"
+  "message": "If the username or e-mail address exists, an e-mail with instruction to recover your account has been sent to you."
 }
 ```
 </td>
