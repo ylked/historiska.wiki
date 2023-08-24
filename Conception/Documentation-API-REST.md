@@ -941,7 +941,6 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
     [
       {
         "id": "<card_id>",
-        "quantity": {card_quantity},
         "name": "<figure_name>",
         "description": "<card_description>",
         "code": "<card_code>",
