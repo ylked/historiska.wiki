@@ -121,7 +121,7 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 <th>POST</th>
 <th>
 
-`/login`
+`/login` 
 </th>
 </tr>
 <tr>
@@ -184,10 +184,13 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 
 <table>
 <tr>
-<th>POST</th>
 <th>
 
-`/logout`
+POST :closed_lock_with_key: 
+</th>
+<th>
+
+`/logout` 
 </th>
 </tr>
 <tr>
@@ -200,7 +203,7 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 </tr>
 <tr>
 <td>Paramètres</td>
-<td>Aucun. </td>
+<td>Aucun.</td>
 </tr>
 <tr>
 <td>Réussite</td>
@@ -440,10 +443,13 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 
 <table>
 <tr>
-<th>POST</th>
 <th>
 
-`/account/activate/resend`
+POST :closed_lock_with_key: 
+</th>
+<th>
+
+`/account/activate/resend` 
 </th>
 </tr>
 <tr>
@@ -624,7 +630,10 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 
 <table>
 <tr>
-<th>GET</th>
+<th>
+
+GET :closed_lock_with_key: 
+</th>
 <th>
 
 `/account/get`
@@ -672,7 +681,10 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 
 <table>
 <tr>
-<th>POST</th>
+<th>
+
+POST :closed_lock_with_key: 
+</th>
 <th>
 
 `/account/update/email`
@@ -737,7 +749,10 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 
 <table>
 <tr>
-<th>POST</th>
+<th>
+
+POST :closed_lock_with_key: 
+</th>
 <th>
 
 `/account/update/username`
@@ -812,7 +827,10 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 
 <table>
 <tr>
-<th>POST</th>
+<th>
+
+POST :closed_lock_with_key: 
+</th>
 <th>
 
 `/account/update/password`
@@ -958,7 +976,10 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 
 <table>
 <tr>
-<th>GET</th>
+<th>
+
+GET :closed_lock_with_key: 
+</th>
 <th>
 
 `/collection`
@@ -1054,7 +1075,10 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 
 <table>
 <tr>
-<th>GET</th>
+<th>
+
+GET :closed_lock_with_key: 
+</th>
 <th>
 
 `/categories`
@@ -1114,7 +1138,7 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 
 <div>
 
-<span dir="">GET</span>
+<span dir="">GET</span> :closed_lock_with_key: 
 
 </div></th>
 <th>
@@ -1232,7 +1256,7 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 
 <div>
 
-<span dir="">GET</span>
+<span dir="">GET</span> :closed_lock_with_key: 
 
 </div></th>
 <th>
@@ -1338,7 +1362,10 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 
 <table>
 <tr>
-<th>GET</th>
+<th>
+
+GET :closed_lock_with_key: 
+</th>
 <th>
 
 `/collection/filter/category/{category_id}`
@@ -1383,7 +1410,10 @@ voir `/collection`
 
 <table>
 <tr>
-<th>GET</th>
+<th>
+
+GET :closed_lock_with_key: 
+</th>
 <th>
 
 `/collection/filter/country/{country_id}`
@@ -1428,7 +1458,10 @@ voir `/collection`
 
 <table>
 <tr>
-<th>GET</th>
+<th>
+
+GET :closed_lock_with_key: 
+</th>
 <th>
 
 `/collection/filter/continent/{continent_id}`
@@ -1475,7 +1508,10 @@ voir `/collection`
 
 <table>
 <tr>
-<th>GET</th>
+<th>
+
+GET :closed_lock_with_key: 
+</th>
 <th>
 
 `/reward/status`
@@ -1525,7 +1561,10 @@ voir `/collection`
 
 <table>
 <tr>
-<th>POST</th>
+<th>
+
+POST :closed_lock_with_key: 
+</th>
 <th>
 
 `/reward/open`
@@ -1616,7 +1655,10 @@ voir `/collection`
 
 <table>
 <tr>
-<th>GET</th>
+<th>
+
+GET :closed_lock_with_key: 
+</th>
 <th>
 
 `/card/share/status/{card_id}`
@@ -1699,7 +1741,10 @@ L'attribut `is_more_shareable` décrit si au moins une carte peut encore activer
 
 <table>
 <tr>
-<th>POST</th>
+<th>
+
+POST :closed_lock_with_key: 
+</th>
 <th>
 
 `card/share/enable/{entity_id}`
@@ -1775,7 +1820,10 @@ L'attribut `is_more_shareable` décrit si au moins une carte peut encore activer
 
 <table>
 <tr>
-<th>POST</th>
+<th>
+
+POST :closed_lock_with_key: 
+</th>
 <th>
 
 `card/share/disable/{entity_id}`
@@ -1845,7 +1893,10 @@ L'attribut `is_more_shareable` décrit si au moins une carte peut encore activer
 
 <table>
 <tr>
-<th>POST</th>
+<th>
+
+POST :closed_lock_with_key: 
+</th>
 <th>
 
 `/card/activate/{share_code}`
