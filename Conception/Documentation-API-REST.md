@@ -1073,6 +1073,90 @@ GET :closed_lock_with_key:
 </tr>
 </table>
 
+### Liste des entités possédées d'une carte en particulier 
+
+<table>
+<tr>
+<th>
+
+GET  :closed_lock_with_key:
+</th>
+<th>
+
+`/entities/{card_id}`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Permet de récupérer la liste des entités de cartes possédées par l'utilisateur. </td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>
+
+* Token existant et valide 
+* Identifiant de carte valide 
+* Carte possédée par l'utilisateur (min. 1 exemplaire) 
+</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>Aucun. </td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+```
+{
+  "success": true,
+  "status": 200,
+  "error": null,
+  "message": "success",
+  "content":
+  {
+    "entities":
+    [
+      {
+        "entity_id": "<card_entity_id>",
+        "is_shared": true/false,
+        "share_code": "<share_code> or null",
+        "is_gold": true/false  
+      },
+      {
+        ...
+      }
+    ]
+  }
+}
+```
+</td>
+</tr>
+<tr>
+<td>Echec</td>
+<td>
+
+```json
+{
+  "success": false,
+  "status": 403,
+  "error": "FORBIDDEN",
+  "message": "Card is not owned by user"
+}
+```
+
+```
+{
+  "success": false,
+  "status": 404,
+  "error": "NOT FOUND",
+  "message": "Invalid card ID"
+}
+```
+</td>
+</tr>
+</table>
+
 ### Liste des catégories
 
 <table>
