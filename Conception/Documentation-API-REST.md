@@ -494,9 +494,16 @@ POST :closed_lock_with_key:
   "success": false,
   "status": 403,
   "error": "FORBIDDEN",
-  "message": " 
-    * Account already active / 
-    * E-mail sent less than 2 minutes ago "
+  "message": "Account already active"
+}
+```
+
+```json
+{
+  "success": false,
+  "status": 429,
+  "error": "TOO MANY REQUESTS",
+  "message": "E-mail sent less than 2 minutes ago"
 }
 ```
 </td>
