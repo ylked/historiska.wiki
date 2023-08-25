@@ -328,10 +328,11 @@ POST :closed_lock_with_key:
   "success": true,
   "status": 200,
   "error": null,
-  "message": "The username {username} is/isn't available.",
+  "message": "Username availability and validity checked successfully",
   "content":
   {
-    "is_available": true/false
+    "is_available": true/false,
+    "is_valid": true/false
   },
 }
 ```
@@ -372,10 +373,11 @@ POST :closed_lock_with_key:
   "success": true,
   "status": 200,
   "error": null,
-  "message": "The e-mail {email} is/isn't available.",
+  "message": "E-mail availability and validity checked successfully",
   "content":
   {
-    "is_available": true/false
+    "is_available": true/false,
+    "is_valid": true/false
   },
 }
 ```
