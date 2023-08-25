@@ -309,7 +309,7 @@ POST :closed_lock_with_key:
 </tr>
 <tr>
 <td>Description</td>
-<td>Vérifie si le nom d'utilisateur spécifié est déjà utilisé par un autre compte. Utile au moment de l'inscription.</td>
+<td>Vérifie si le nom d'utilisateur spécifié est déjà utilisé par un autre compte et si le format est valide. Utile au moment de l'inscription.</td>
 </tr>
 <tr>
 <td>Conditions</td>
@@ -354,7 +354,7 @@ POST :closed_lock_with_key:
 </tr>
 <tr>
 <td>Description</td>
-<td>Vérifie si l'adresse e-mail spécifiée est déjà utilisée par un autre compte. Utile au moment de l'inscription.</td>
+<td>Vérifie si l'adresse e-mail spécifiée est déjà utilisée par un autre compte et si le format est valide. Utile au moment de l'inscription.</td>
 </tr>
 <tr>
 <td>Conditions</td>
