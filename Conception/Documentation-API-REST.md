@@ -74,7 +74,7 @@
 
 ## Authentification des requêtes
 
-Sur les endpoints sécurisés, il est nécessaire de fournir un token d'authentification valable. Celui-ci peut être obtenu sur `/login` à l'aide des informations d'authentification classiques (nom d'utilisateur/e-mail + mot de passe).
+Sur les endpoints sécurisés (icône :closed_lock_with_key: ), il est nécessaire de fournir un token d'authentification valable. Celui-ci peut être obtenu sur `/login` à l'aide des informations d'authentification classiques (nom d'utilisateur/e-mail + mot de passe).
 
 Les tokens d'authentification expirent après **120 minutes**.
 
@@ -121,7 +121,7 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 <th>POST</th>
 <th>
 
-`/login` 
+`/login`
 </th>
 </tr>
 <tr>
@@ -186,11 +186,11 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 <tr>
 <th>
 
-POST :closed_lock_with_key: 
+POST :closed_lock_with_key:
 </th>
 <th>
 
-`/logout` 
+`/logout`
 </th>
 </tr>
 <tr>
@@ -445,11 +445,11 @@ POST :closed_lock_with_key:
 <tr>
 <th>
 
-POST :closed_lock_with_key: 
+POST :closed_lock_with_key:
 </th>
 <th>
 
-`/account/activate/resend` 
+`/account/activate/resend`
 </th>
 </tr>
 <tr>
@@ -632,7 +632,7 @@ POST :closed_lock_with_key:
 <tr>
 <th>
 
-GET :closed_lock_with_key: 
+GET :closed_lock_with_key:
 </th>
 <th>
 
@@ -683,7 +683,7 @@ GET :closed_lock_with_key:
 <tr>
 <th>
 
-POST :closed_lock_with_key: 
+POST :closed_lock_with_key:
 </th>
 <th>
 
@@ -751,7 +751,7 @@ POST :closed_lock_with_key:
 <tr>
 <th>
 
-POST :closed_lock_with_key: 
+POST :closed_lock_with_key:
 </th>
 <th>
 
@@ -829,7 +829,7 @@ POST :closed_lock_with_key:
 <tr>
 <th>
 
-POST :closed_lock_with_key: 
+POST :closed_lock_with_key:
 </th>
 <th>
 
@@ -978,7 +978,7 @@ POST :closed_lock_with_key:
 <tr>
 <th>
 
-GET :closed_lock_with_key: 
+GET :closed_lock_with_key:
 </th>
 <th>
 
@@ -1077,7 +1077,7 @@ GET :closed_lock_with_key:
 <tr>
 <th>
 
-GET :closed_lock_with_key: 
+GET :closed_lock_with_key:
 </th>
 <th>
 
@@ -1138,7 +1138,7 @@ GET :closed_lock_with_key:
 
 <div>
 
-<span dir="">GET</span> :closed_lock_with_key: 
+<span dir="">GET</span> :closed_lock_with_key:
 
 </div></th>
 <th>
@@ -1256,7 +1256,7 @@ GET :closed_lock_with_key:
 
 <div>
 
-<span dir="">GET</span> :closed_lock_with_key: 
+<span dir="">GET</span> :closed_lock_with_key:
 
 </div></th>
 <th>
@@ -1364,7 +1364,7 @@ GET :closed_lock_with_key:
 <tr>
 <th>
 
-GET :closed_lock_with_key: 
+GET :closed_lock_with_key:
 </th>
 <th>
 
@@ -1412,7 +1412,7 @@ voir `/collection`
 <tr>
 <th>
 
-GET :closed_lock_with_key: 
+GET :closed_lock_with_key:
 </th>
 <th>
 
@@ -1460,7 +1460,7 @@ GET :closed_lock_with_key:
 <tr>
 <th>
 
-GET :closed_lock_with_key: 
+GET :closed_lock_with_key:
 </th>
 <th>
 
@@ -1510,7 +1510,7 @@ GET :closed_lock_with_key:
 <tr>
 <th>
 
-GET :closed_lock_with_key: 
+GET :closed_lock_with_key:
 </th>
 <th>
 
@@ -1563,7 +1563,7 @@ GET :closed_lock_with_key:
 <tr>
 <th>
 
-POST :closed_lock_with_key: 
+POST :closed_lock_with_key:
 </th>
 <th>
 
@@ -1657,7 +1657,7 @@ POST :closed_lock_with_key:
 <tr>
 <th>
 
-GET :closed_lock_with_key: 
+GET :closed_lock_with_key:
 </th>
 <th>
 
@@ -1743,7 +1743,7 @@ L'attribut `is_more_shareable` décrit si au moins une carte peut encore activer
 <tr>
 <th>
 
-POST :closed_lock_with_key: 
+POST :closed_lock_with_key:
 </th>
 <th>
 
@@ -1822,7 +1822,7 @@ POST :closed_lock_with_key:
 <tr>
 <th>
 
-POST :closed_lock_with_key: 
+POST :closed_lock_with_key:
 </th>
 <th>
 
@@ -1895,7 +1895,7 @@ POST :closed_lock_with_key:
 <tr>
 <th>
 
-POST :closed_lock_with_key: 
+POST :closed_lock_with_key:
 </th>
 <th>
 
