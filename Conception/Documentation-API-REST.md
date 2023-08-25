@@ -28,7 +28,7 @@
 
 ```json
 {
-  "token": "<api token>",
+  "param-n": "a query parameter",
   ...
 }
 ```
@@ -78,7 +78,7 @@ Sur les endpoints sécurisés, il est nécessaire de fournir un token d'authenti
 
 Les tokens d'authentification expirent après **120 minutes**.
 
-Ce token est fourni dans le payload de paramètres à l'attribut `token`. Si le token n'est pas/plus valable, le serveur répond avec le code `401 UNAUTHORIZED`. Il est alors nécessaire de se reconnecter.
+Ce token doit être spécifié dans le **header** de la requête, dans le champ `Authorization`. Si le token n'est pas/plus valable, le serveur répond avec le code `401 UNAUTHORIZED`. Il est alors nécessaire de se reconnecter.
 
 ## Code d'erreurs communs
 
@@ -200,14 +200,7 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 </tr>
 <tr>
 <td>Paramètres</td>
-<td>
-
-```json
-{
-  "token": "<valid api token>"
-}
-```
-</td>
+<td>Aucun. </td>
 </tr>
 <tr>
 <td>Réussite</td>
@@ -468,14 +461,7 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 </tr>
 <tr>
 <td>Paramètres</td>
-<td>
-
-```json
-{
-  "token": "<valid auth token>"
-}
-```
-</td>
+<td>Aucun.</td>
 </tr>
 <tr>
 <td>Réussite</td>
@@ -654,14 +640,7 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 </tr>
 <tr>
 <td>Paramètres</td>
-<td>
-
-```json
-{
-  "token": "<valid auth token>"
-}
-```
-</td>
+<td>Aucun.</td>
 </tr>
 <tr>
 <td>Réussite</td>
@@ -717,7 +696,6 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 
 ```plaintext
 {
-  "token": "<valid auth token>",
   "email": "<new e-mail>"
 }
 ```
@@ -784,7 +762,6 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 
 ```plaintext
 {
-  "token": "<valid auth token>",
   "username": "<new username>"
 }
 ```
@@ -861,7 +838,6 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 
 ```json
 {
-  "token": "<valid auth token>",
   "password": "<new password>"
 }
 ```
@@ -998,14 +974,7 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 </tr>
 <tr>
 <td>Paramètres</td>
-<td>
-
-```json
-{
-  "token": "<valid auth token>"
-}
-```
-</td>
+<td>Aucun.</td>
 </tr>
 <tr>
 <td>Réussite</td>
@@ -1101,14 +1070,7 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 </tr>
 <tr>
 <td>Paramètres</td>
-<td>
-
-```json
-{
-  "token": "<valid auth token>"
-}
-```
-</td>
+<td>Aucun.</td>
 </tr>
 <tr>
 <td>Réussite</td>
@@ -1203,17 +1165,7 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 <span dir="">Paramètres</span>
 
 </div></td>
-<td>
-
-<div>
-
-```json
-{ 
-  "token": "<valid auth token>" 
-}
-```
-
-</div></td>
+<td>Aucun.</td>
 </tr>
 <tr>
 <td>
@@ -1328,14 +1280,7 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 <span dir="">Paramètres</span>
 
 </div></td>
-<td>
-
-```json
-{ 
-  "token": "<valid auth token>" 
-}
-```
-</td>
+<td>Aucun.</td>
 </tr>
 <tr>
 <td>
@@ -1409,14 +1354,7 @@ La connexion permet d'obtenir un nouveau token d'authentification afin d'effectu
 </tr>
 <tr>
 <td>Paramètres</td>
-<td>
-
-```json
-{
-  "token": "<valid auth token>"
-}
-```
-</td>
+<td>Aucun.</td>
 </tr>
 <tr>
 <td>Réussite</td>
@@ -1461,14 +1399,7 @@ voir `/collection`
 </tr>
 <tr>
 <td>Paramètres</td>
-<td>
-
-```json
-{
-  "token": "<valid auth token>"
-}
-```
-</td>
+<td>Aucun.</td>
 </tr>
 <tr>
 <td>Réussite</td>
@@ -1513,14 +1444,7 @@ voir `/collection`
 </tr>
 <tr>
 <td>Paramètres</td>
-<td>
-
-```json
-{
-  "token": "<valid auth token>"
-}
-```
-</td>
+<td>Aucun.</td>
 </tr>
 <tr>
 <td>Réussite</td>
@@ -1570,14 +1494,7 @@ voir `/collection`
 </tr>
 <tr>
 <td>Paramètres</td>
-<td>
-
-```json
-{
-  "token": "<valid auth token>"
-}
-```
-</td>
+<td>Aucun.</td>
 </tr>
 <tr>
 <td>Réussite</td>
@@ -1629,14 +1546,7 @@ voir `/collection`
 </tr>
 <tr>
 <td>Paramètres</td>
-<td>
-
-```json
-{
-  "token": "<valid auth token>"
-}
-```
-</td>
+<td>Aucun</td>
 </tr>
 <tr>
 <td>Réussite</td>
@@ -1727,14 +1637,7 @@ voir `/collection`
 </tr>
 <tr>
 <td>Paramètres</td>
-<td>
-
-```json
-{
-  "token": "<valid auth token>"
-}
-```
-</td>
+<td>Aucun.</td>
 </tr>
 <tr>
 <td>Réussite</td>
@@ -1820,14 +1723,7 @@ L'attribut `is_more_shareable` décrit si au moins une carte peut encore activer
 </tr>
 <tr>
 <td>Paramètres</td>
-<td>
-
-```json
-{
-  "token": "<valid auth token>"
-}
-```
-</td>
+<td>Aucun.</td>
 </tr>
 <tr>
 <td>Réussite</td>
@@ -1902,14 +1798,7 @@ L'attribut `is_more_shareable` décrit si au moins une carte peut encore activer
 </tr>
 <tr>
 <td>Paramètres</td>
-<td>
-
-```json
-{
-  "token": "<valid auth token>"
-}
-```
-</td>
+<td>Aucun.</td>
 </tr>
 <tr>
 <td>Réussite</td>
@@ -1959,7 +1848,7 @@ L'attribut `is_more_shareable` décrit si au moins une carte peut encore activer
 <th>POST</th>
 <th>
 
-`/card/activate`
+`/card/activate/{share_code}`
 </th>
 </tr>
 <tr>
@@ -1977,15 +1866,7 @@ L'attribut `is_more_shareable` décrit si au moins une carte peut encore activer
 </tr>
 <tr>
 <td>Paramètres</td>
-<td>
-
-```json
-{
-  "token": "<valid auth token>",
-  "code": "<valid share code>"
-}
-```
-</td>
+<td>Aucun.</td>
 </tr>
 <tr>
 <td>Réussite</td>
