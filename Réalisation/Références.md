@@ -1,5 +1,11 @@
 Vous trouverez toutes les sources et références que nous avons utilisé pour ce projet:
 
+### Front-end
+
 - Tutoriel modal générique en vuejs: https://itnext.io/how-to-build-a-reusable-modal-component-in-vuejs-f1799ab9b3e
 - Effet CSS 3D sur les cartes: https://github.com/LearnVueCo/tutorial-code/tree/main/apps/astro/src/tutorials/3d-card
 - Retournement 3D des cartes: https://fr.w3docs.com/tools/code-editor/4018
+
+### Back-end
+
+* Quel code de statut HTTP utiliser dans quel cas : https://auth0.com/blog/forbidden-unauthorized-http-status-codes/
