@@ -60,13 +60,17 @@ DB_USERNAME=root
 DB_PASSWORD=admin
 ```
 
+#### Créer la base de données 
+
+Avant d'utiliser l'application, il faut créer la base de données. Laravel est capable de s'en occuper. Pour ceci, il est simplement nécessaire de lancer la commande (TODO)
+
 #### Peupler la base de données
 
-Afin que le projet fonctionne correctement, il est bien évidemment nécessaire que la base de données contiennent des cartes à collectionner. Le script python `/data/generate.py` permet de récupérer les données du fichier `/data/personnages.csv` et de les ajouter à la base de données via l'API. Ainsi, il est nécessaire de créer un token d'authentification et de le spécifier dans le script, à la variable globale `API_KEY`. Pour rappel, il est possible d'obtenir un token en effectuer une requête sur l'endpoint `/login` de l'API, selon la [documentation](https://gitlab-etu.ing.he-arc.ch/isc/2023-24/niveau-3/3281.1-projet-p3-hes-ete-il/gr-4-historiska/historiska/-/wikis/Conception/Documentation-API-REST). 
+Afin que le projet fonctionne correctement, il est bien évidemment nécessaire que la base de données contiennent des cartes à collectionner. Le script python `/data/generate.py` permet de récupérer les données du fichier `/data/personnages.csv` et de les ajouter à la base de données via l'API. Ainsi, il est nécessaire de créer un token d'authentification et de le spécifier dans le script, à la variable globale `API_KEY`. Pour rappel, il est possible d'obtenir un token en effectuer une requête sur l'endpoint `/login` de l'API, selon la [documentation](https://gitlab-etu.ing.he-arc.ch/isc/2023-24/niveau-3/3281.1-projet-p3-hes-ete-il/gr-4-historiska/historiska/-/wikis/Conception/Documentation-API-REST).
 
-De plus, il est impératif que l'utilisateur utilisé possède le rôle `admin`. Pour ceci, il est nécessaire de manipuler la base de données _à la main_ et de changer l'attribut `user.is_admin` de 0 vers 1. 
+De plus, il est impératif que l'utilisateur utilisé possède le rôle `admin`. Pour ceci, il est nécessaire de manipuler la base de données _à la main_ et de changer l'attribut `user.is_admin` de 0 vers 1.
 
-La manière la plus simple d'effectuer cette opération est d'utiliser [Adminer](http://localhost:8080) préalablement lancé avec la commande Docker-compose. Les identifiants dans l'environnement de développement sont les suivants : 
+La manière la plus simple d'effectuer cette opération est d'utiliser [Adminer](http://localhost:8080) préalablement lancé avec la commande Docker-compose. Les identifiants dans l'environnement de développement sont les suivants :
 
 | champ | valeur |
 |-------|--------|
