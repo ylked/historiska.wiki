@@ -2051,6 +2051,89 @@ POST :closed_lock_with_key:
 </tr>
 </table>
 
+## Administration 
+
+Ces fonctions permettent d'effectuer l'administration de l'application et est uniquement destinée aux administrateurs (\`user.is_admin = true\`). 
+
+### Créer une carte
+
+<table>
+<tr>
+<th>
+
+POST :closed_lock_with_key: 
+</th>
+<th>
+
+`/admin/cards/create`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Permet de créer une nouvelle carte.</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>
+
+* Token existant et valide 
+* Posséder le rôle `admin`
+</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>
+
+```json
+{
+  "name": "<card name>",
+  "description": "<card_description>",
+  "rarity": "<card_rarity>(float)",
+  "code": "<card_code>(int)",
+  "birth": "",
+  "death": "",
+  "img": "<img_path>",
+  "country": "<country name>",
+  "category": "<category_name>"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+```json
+{
+  "success": true,
+  "status": 200,
+  "error": null,
+  "message": "card created successfully",
+  "content":
+  {
+    "id": "<new card id>"
+  }
+}
+```
+</td>
+</tr>
+<tr>
+<td>Echec</td>
+<td>
+
+```json
+{
+  "success": false,
+  "status": 403,
+  "error": "FORBIDDEN",
+  "message": "
+    * Card with the same name already exists" 
+}
+```
+</td>
+</tr>
+</table>
+
 ## Classement des joueurs
 
 TODO
