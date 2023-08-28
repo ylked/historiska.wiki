@@ -32,9 +32,15 @@ Une fois tous les containers allumés et fonctionnels, les différents services 
 
 ### Première configuration : Laravel
 
+#### Configuration automatique
+
+Un script bash de déploiement local automatique est disponible sous `/data/auto-deployment.sh`. Il suffit de l'exécuter pour démarrer l'application. 
+
+#### Configuration manuelle
+
 Lors du premier lancement du serveur d'API, il est nécessaire d'ajouter un fichier `.env` à la racine du projet. Ce fichier contient toutes les variables et identifiants, qui ne sont pas présents sur le git pour des raisons de sécurité et car le contenu de ce fichier peu varier selon l'environnement dans lequel il se trouve.
 
-#### Fichier `.env` (environnement de développement)
+##### Fichier `.env` (environnement de développement)
 
 ```bash
 APP_NAME=Historiska
@@ -55,7 +61,7 @@ DB_USERNAME=root
 DB_PASSWORD=admin
 ```
 
-#### Génération de la clé d'application
+##### Génération de la clé d'application
 
 Finalement, il est nécessaire de générer une clé d'application. Pour cela, il faut lancer la commande suivante dans un terminal, après avoir démarrer les containers docker :
 
@@ -70,7 +76,7 @@ INFO  Application key set successfully.
 ```
 
 
-#### Créer la base de données
+##### Créer la base de données
 
 Avant d'utiliser l'application, il faut créer la base de données. Laravel est capable de s'en occuper. Pour ceci, il est simplement nécessaire de lancer la commande suivante : 
 
@@ -78,7 +84,7 @@ Avant d'utiliser l'application, il faut créer la base de données. Laravel est 
 docker exec historiska-api-server sh -c "php artisan migrate:fresh --force"
 ```
 
-#### Peupler la base de données
+##### Peupler la base de données
 
 Afin que le projet fonctionne correctement, il est bien évidemment nécessaire que la base de données contiennent des cartes à collectionner. Le script python `/data/generate.py` permet de récupérer les données du fichier `/data/personnages.csv` et de les ajouter à la base de données via l'API. Ainsi, il est nécessaire de créer un token d'authentification et **de l'ajouter en tant que variable d'environnement `HISTORISKA_API_KEY`**. Pour rappel, il est possible d'obtenir un token en effectuer une requête sur l'endpoint `/login` de l'API, selon la [documentation](https://gitlab-etu.ing.he-arc.ch/isc/2023-24/niveau-3/3281.1-projet-p3-hes-ete-il/gr-4-historiska/historiska/-/wikis/Conception/Documentation-API-REST). 
 
@@ -94,7 +100,7 @@ La manière la plus simple d'effectuer cette opération est d'utiliser [Adminer]
 | **Password** | admin |
 | **Database** | historiska |
 
-##### Commandes à exécuter (Linux)
+###### Commandes à exécuter (Linux)
 
 ```bash
 # get api key 
