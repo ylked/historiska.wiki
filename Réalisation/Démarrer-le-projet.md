@@ -2,10 +2,17 @@
 
 ### Clonage du projet
 
-Cloner le projet depuis le lien du [GitLab](https://gitlab-etu.ing.he-arc.ch/isc/2023-24/niveau-3/3281.1-projet-p3-hes-ete-il/gr-4-historiska/historiska), soit en SSH, soit en HTTPS. Depuis un terminal git, se placer dans le répertoire souhaité et entrer la commande :
+Cloner le projet depuis le lien du [GitLab](https://gitlab-etu.ing.he-arc.ch/isc/2023-24/niveau-3/3281.1-projet-p3-hes-ete-il/gr-4-historiska/historiska), soit en SSH, soit en HTTPS. Depuis un terminal git, se placer dans le répertoire souhaité et entrer la commande suivante avec SSH : 
 
-- SSH : `git clone git@gitlab-etu.ing.he-arc.ch:isc/2023-24/niveau-3/3281.1-projet-p3-hes-ete-il/gr-4-historiska/historiska.git`
-- HTTPS : `git clone https://gitlab-etu.ing.he-arc.ch/isc/2023-24/niveau-3/3281.1-projet-p3-hes-ete-il/gr-4-historiska/historiska.git`
+```bash
+ git clone git@gitlab-etu.ing.he-arc.ch:isc/2023-24/niveau-3/3281.1-projet-p3-hes-ete-il/gr-4-historiska/historiska.git
+```
+
+Ou cette commande avec HTTPS : 
+
+```bash
+git clone https://gitlab-etu.ing.he-arc.ch/isc/2023-24/niveau-3/3281.1-projet-p3-hes-ete-il/gr-4-historiska/historiska.git
+```
 
 ### Lancer le projet
 
@@ -60,7 +67,7 @@ DB_USERNAME=root
 DB_PASSWORD=admin
 ```
 
-#### Créer la base de données 
+#### Créer la base de données
 
 Avant d'utiliser l'application, il faut créer la base de données. Laravel est capable de s'en occuper. Pour ceci, il est simplement nécessaire de lancer la commande (TODO)
 
