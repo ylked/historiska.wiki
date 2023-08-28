@@ -2,13 +2,13 @@
 
 ### Clonage du projet
 
-Cloner le projet depuis le lien du [GitLab](https://gitlab-etu.ing.he-arc.ch/isc/2023-24/niveau-3/3281.1-projet-p3-hes-ete-il/gr-4-historiska/historiska), soit en SSH, soit en HTTPS. Depuis un terminal git, se placer dans le répertoire souhaité et entrer la commande suivante avec SSH : 
+Cloner le projet depuis le lien du [GitLab](https://gitlab-etu.ing.he-arc.ch/isc/2023-24/niveau-3/3281.1-projet-p3-hes-ete-il/gr-4-historiska/historiska), soit en SSH, soit en HTTPS. Depuis un terminal git, se placer dans le répertoire souhaité et entrer la commande suivante avec SSH :
 
 ```bash
  git clone git@gitlab-etu.ing.he-arc.ch:isc/2023-24/niveau-3/3281.1-projet-p3-hes-ete-il/gr-4-historiska/historiska.git
 ```
 
-Ou cette commande avec HTTPS : 
+Ou cette commande avec HTTPS :
 
 ```bash
 git clone https://gitlab-etu.ing.he-arc.ch/isc/2023-24/niveau-3/3281.1-projet-p3-hes-ete-il/gr-4-historiska/historiska.git
@@ -34,18 +34,6 @@ Une fois tous les containers allumés et fonctionnels, les différents services 
 
 Lors du premier lancement du serveur d'API, il est nécessaire d'ajouter un fichier `.env` à la racine du projet. Ce fichier contient toutes les variables et identifiants, qui ne sont pas présents sur le git pour des raisons de sécurité et car le contenu de ce fichier peu varier selon l'environnement dans lequel il se trouve.
 
-Finalement, il est nécessaire de générer une clé d'application. Pour cela, il faut lancer la commande suivante dans un terminal, après avoir démarrer les containers docker :
-
-```bash
-docker exec historiska-api-server sh -c "php artisan key:generate"
-```
-
-Le message suivant devrait s'afficher :
-
-```plaintext
-INFO  Application key set successfully.
-```
-
 #### Fichier `.env` (environnement de développement)
 
 ```bash
@@ -66,6 +54,21 @@ DB_DATABASE=historiska
 DB_USERNAME=root
 DB_PASSWORD=admin
 ```
+
+#### Génération de la clé d'application
+
+Finalement, il est nécessaire de générer une clé d'application. Pour cela, il faut lancer la commande suivante dans un terminal, après avoir démarrer les containers docker :
+
+```bash
+docker exec historiska-api-server sh -c "php artisan key:generate"
+```
+
+Le message suivant devrait s'afficher :
+
+```plaintext
+INFO  Application key set successfully.
+```
+
 
 #### Créer la base de données
 
