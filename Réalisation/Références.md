@@ -6,6 +6,7 @@ Vous trouverez toutes les sources et références que nous avons utilisé pour c
 - Effet CSS 3D sur les cartes: https://github.com/LearnVueCo/tutorial-code/tree/main/apps/astro/src/tutorials/3d-card
 - Retournement 3D des cartes: https://fr.w3docs.com/tools/code-editor/4018
 - Effet métallique doré: https://codepen.io/chilliconcode/pen/OWxqYR
+- Ouverture / Fermeture pop-up : https://codepen.io/chriscoyier/pen/WpaWBv
 
 ### Back-end
 
