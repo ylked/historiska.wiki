@@ -1023,6 +1023,7 @@ GET :closed_lock_with_key:
       {
         "id": "<card_id>",
         "quantity": {card_quantity},
+        "is_gold": true/false,
         "name": "<figure_name>",
         "description": "<card_description>",
         "code": "<card_code>",
@@ -2141,7 +2142,7 @@ POST :closed_lock_with_key:
 <tr>
 <th>
 
-POST :closed_lock_with_key: 
+POST :closed_lock_with_key:
 </th>
 <th>
 
@@ -2192,7 +2193,7 @@ POST :closed_lock_with_key:
 }
 ```
 
-```
+```plaintext
 {
   "success": false,
   "status": 404,
