@@ -98,7 +98,7 @@ La manière la plus simple d'effectuer cette opération est d'utiliser [Adminer]
 
 ```bash
 # get api key 
-curl -X POST -d '{"id": "<username> or <email>", "password":"<password>"} http://localhost:8000/api/login
+curl -X POST -d '{"id": "<username> or <email>", "password":"<password>"}' http://localhost:8000/api/login
 
 # set env var with api key 
 export HISTORISKA_API_KEY=<your api key>
