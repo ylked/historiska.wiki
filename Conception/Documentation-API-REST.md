@@ -2051,9 +2051,9 @@ POST :closed_lock_with_key:
 </tr>
 </table>
 
-## Administration 
+## Administration
 
-Ces fonctions permettent d'effectuer l'administration de l'application et est uniquement destinée aux administrateurs (\`user.is_admin = true\`). 
+Ces fonctions permettent d'effectuer l'administration de l'application et est uniquement destinée aux administrateurs (\`user.is_admin = true\`).
 
 ### Créer une carte
 
@@ -2061,7 +2061,7 @@ Ces fonctions permettent d'effectuer l'administration de l'application et est un
 <tr>
 <th>
 
-POST :closed_lock_with_key: 
+POST :closed_lock_with_key:
 </th>
 <th>
 
@@ -2076,7 +2076,7 @@ POST :closed_lock_with_key:
 <td>Conditions</td>
 <td>
 
-* Token existant et valide 
+* Token existant et valide
 * Posséder le rôle `admin`
 </td>
 </tr>
@@ -2094,6 +2094,7 @@ POST :closed_lock_with_key:
   "death": "",
   "img": "<img_path>",
   "country": "<country name>",
+  "continent": "<continent_name>",
   "category": "<category_name>"
 }
 ```
