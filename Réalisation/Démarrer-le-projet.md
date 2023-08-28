@@ -23,7 +23,7 @@ Une fois tous les containers allumés et fonctionnels, les différents services 
 
 ### Première configuration : Laravel
 
-Lors du premier lancement du serveur d'API, il est nécessaire d'ajouter un fichier `.env` contenant toutes les variables et identifiants, qui ne sont pas présent sur le git pour des raisons de sécurité et car le contenu de ce fichier peu varier selon l'environnement dans lequel il se trouve.
+Lors du premier lancement du serveur d'API, il est nécessaire d'ajouter un fichier `.env` contenant toutes les variables et identifiants, qui ne sont pas présent sur le git pour des raisons de sécurité et car le contenu de ce fichier peu varier selon l'environnement dans lequel il se trouve. 
 
 Finalement, il est nécessaire de générer une clé d'application. Pour cela, il faut lancer la commande suivante dans un terminal, après avoir démarrer les containers docker :
 
@@ -31,8 +31,29 @@ Finalement, il est nécessaire de générer une clé d'application. Pour cela, i
 docker exec historiska-api-server sh -c "php artisan key:generate"
 ```
 
-Le message suivant devrait s'afficher : 
+Le message suivant devrait s'afficher :
 
 ```plaintext
 INFO  Application key set successfully.
+```
+
+#### Fichier `.env` (environnement de développement)
+
+```bash
+APP_NAME=Historiska
+APP_ENV=local
+APP_KEY=
+APP_DEBUG=true
+APP_URL=http://localhost
+
+LOG_CHANNEL=stack
+LOG_DEPRECATIONS_CHANNEL=null
+LOG_LEVEL=debug
+
+DB_CONNECTION=mysql
+DB_HOST=db
+DB_PORT=3306
+DB_DATABASE=historiska
+DB_USERNAME=root
+DB_PASSWORD=admin
 ```
