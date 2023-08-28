@@ -1,3 +1,5 @@
+[TOC]
+
 ### Clonage du projet
 
 Cloner le projet depuis le lien du [GitLab](https://gitlab-etu.ing.he-arc.ch/isc/2023-24/niveau-3/3281.1-projet-p3-hes-ete-il/gr-4-historiska/historiska), soit en SSH, soit en HTTPS. Depuis un terminal git, se placer dans le répertoire souhaité et entrer la commande :
@@ -23,7 +25,7 @@ Une fois tous les containers allumés et fonctionnels, les différents services 
 
 ### Première configuration : Laravel
 
-Lors du premier lancement du serveur d'API, il est nécessaire d'ajouter un fichier `.env` contenant toutes les variables et identifiants, qui ne sont pas présent sur le git pour des raisons de sécurité et car le contenu de ce fichier peu varier selon l'environnement dans lequel il se trouve. 
+Lors du premier lancement du serveur d'API, il est nécessaire d'ajouter un fichier `.env` contenant toutes les variables et identifiants, qui ne sont pas présent sur le git pour des raisons de sécurité et car le contenu de ce fichier peu varier selon l'environnement dans lequel il se trouve.
 
 Finalement, il est nécessaire de générer une clé d'application. Pour cela, il faut lancer la commande suivante dans un terminal, après avoir démarrer les containers docker :
 
