@@ -72,7 +72,11 @@ INFO  Application key set successfully.
 
 #### Créer la base de données
 
-Avant d'utiliser l'application, il faut créer la base de données. Laravel est capable de s'en occuper. Pour ceci, il est simplement nécessaire de lancer la commande (TODO)
+Avant d'utiliser l'application, il faut créer la base de données. Laravel est capable de s'en occuper. Pour ceci, il est simplement nécessaire de lancer la commande suivante : 
+
+```bash
+docker exec historiska-api-server sh -c "php artisan migrate"
+```
 
 #### Peupler la base de données
 
