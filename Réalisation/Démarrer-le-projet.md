@@ -80,7 +80,7 @@ docker exec historiska-api-server sh -c "php artisan migrate:fresh --force"
 
 #### Peupler la base de données
 
-Afin que le projet fonctionne correctement, il est bien évidemment nécessaire que la base de données contiennent des cartes à collectionner. Le script python `/data/generate.py` permet de récupérer les données du fichier `/data/personnages.csv` et de les ajouter à la base de données via l'API. Ainsi, il est nécessaire de créer un token d'authentification et de le spécifier dans le script, à la variable globale `API_KEY`. Pour rappel, il est possible d'obtenir un token en effectuer une requête sur l'endpoint `/login` de l'API, selon la [documentation](https://gitlab-etu.ing.he-arc.ch/isc/2023-24/niveau-3/3281.1-projet-p3-hes-ete-il/gr-4-historiska/historiska/-/wikis/Conception/Documentation-API-REST).
+Afin que le projet fonctionne correctement, il est bien évidemment nécessaire que la base de données contiennent des cartes à collectionner. Le script python `/data/generate.py` permet de récupérer les données du fichier `/data/personnages.csv` et de les ajouter à la base de données via l'API. Ainsi, il est nécessaire de créer un token d'authentification et **de l'ajouter en tant que variable d'environnement `HISTORISKA_API_KEY`**. Pour rappel, il est possible d'obtenir un token en effectuer une requête sur l'endpoint `/login` de l'API, selon la [documentation](https://gitlab-etu.ing.he-arc.ch/isc/2023-24/niveau-3/3281.1-projet-p3-hes-ete-il/gr-4-historiska/historiska/-/wikis/Conception/Documentation-API-REST).
 
 De plus, il est impératif que l'utilisateur utilisé possède le rôle `admin`. Pour ceci, il est nécessaire de manipuler la base de données _à la main_ et de changer l'attribut `user.is_admin` de 0 vers 1.
 
