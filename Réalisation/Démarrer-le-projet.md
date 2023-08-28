@@ -21,12 +21,18 @@ Une fois tous les containers allumés et fonctionnels, les différents services 
 - Vue-front (Front-end) : [http://localhost:3000](http://localhost:3000)
 - Api-server (Back-end) : [http://localhost:8000](http://localhost:8000)
 
-### Première configuration : Laravel 
+### Première configuration : Laravel
 
-Lors du premier lancement du serveur d'API, il est nécessaire d'ajouter un fichier `.env` contenant toutes les variables et identifiants, qui ne sont pas présent sur le git pour des raisons de sécurité et car le contenu de ce fichier peu varier selon l'environnement dans lequel il se trouve. 
+Lors du premier lancement du serveur d'API, il est nécessaire d'ajouter un fichier `.env` contenant toutes les variables et identifiants, qui ne sont pas présent sur le git pour des raisons de sécurité et car le contenu de ce fichier peu varier selon l'environnement dans lequel il se trouve.
 
-Finalement, il est nécessaire de générer une clé d'application. Pour cela, il faut lancer la commande suivante dans un terminal, après avoir démarrer les containers docker : 
+Finalement, il est nécessaire de générer une clé d'application. Pour cela, il faut lancer la commande suivante dans un terminal, après avoir démarrer les containers docker :
 
 ```bash
 docker exec historiska-api-server sh -c "php artisan key:generate"
+```
+
+Le message suivant devrait s'afficher : 
+
+```plaintext
+INFO  Application key set successfully.
 ```
