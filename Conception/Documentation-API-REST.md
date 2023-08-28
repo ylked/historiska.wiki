@@ -2135,6 +2135,75 @@ POST :closed_lock_with_key:
 </tr>
 </table>
 
+### Supprimer une carte
+
+<table>
+<tr>
+<th>
+
+POST :closed_lock_with_key: 
+</th>
+<th>
+
+`/admin/cards/delete/{card_id}`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Permet de définitivement supprimer une carte.</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>
+
+* Token existant et valide
+* Posséder le rôle `admin`
+* Aucune entité de carte fait référence à cette carte
+</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>Aucun.</td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+```json
+{
+  "success": true,
+  "status": 200,
+  "error": null,
+  "message": "card deleted successfully"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Echec</td>
+<td>
+
+```json
+{
+  "success": false,
+  "status": 403,
+  "error": "FORBIDDEN",
+  "message": "There is still cards entities that reference this card" 
+}
+```
+
+```
+{
+  "success": false,
+  "status": 404,
+  "error": "NOT FOUND",
+  "message": "Invalid card ID" 
+}
+```
+</td>
+</tr>
+</table>
+
 ## Classement des joueurs
 
 TODO
