@@ -7,6 +7,7 @@ Vous trouverez toutes les sources et références que nous avons utilisé pour c
 - Retournement 3D des cartes: https://fr.w3docs.com/tools/code-editor/4018
 - Effet métallique doré: https://codepen.io/chilliconcode/pen/OWxqYR
 - Ouverture / Fermeture pop-up : https://codepen.io/chriscoyier/pen/WpaWBv
+- Gestion des formulaires : https://vee-validate.logaretm.com/v4/
 
 ### Back-end
 
