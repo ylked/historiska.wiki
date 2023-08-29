@@ -38,7 +38,7 @@ Un script bash de déploiement local automatique est disponible sous `/data/auto
 
 #### Configuration manuelle
 
-Lors du premier lancement du serveur d'API, il est nécessaire d'ajouter un fichier `.env` à la racine du projet. Ce fichier contient toutes les variables et identifiants, qui ne sont pas présents sur le git pour des raisons de sécurité et car le contenu de ce fichier peu varier selon l'environnement dans lequel il se trouve.
+Lors du premier lancement du serveur d'API, il est nécessaire d'ajouter un fichier `.env` à la racine du dossier `historiska-api-server`. Ce fichier contient toutes les variables et identifiants, qui ne sont pas présents sur le git pour des raisons de sécurité et car le contenu de ce fichier peu varier selon l'environnement dans lequel il se trouve.
 
 ##### Fichier `.env` (environnement de développement)
 
