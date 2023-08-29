@@ -21,6 +21,7 @@
 - [Modèle entité-association](Conception/Modèle entité-association)
 - [Modèle relationnel](Conception/Modèle relationnel)
 - [Documentation API REST](Conception/Documentation API REST)
+- [Routes prioritaires](Conception/Routes prioritaires)
 - [Schéma des routes](Conception/Schéma des routes)
 
 ## Réalisation
