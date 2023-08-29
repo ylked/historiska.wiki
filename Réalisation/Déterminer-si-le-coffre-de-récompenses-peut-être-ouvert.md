@@ -44,7 +44,7 @@ On se rend déjà compte que certaines valeurs ne nous intéressent pas. Le time
 
 On peut penser que le timestamp `Y` est dans ce même cas. On s'intéresse à maintenant ! Or, il existe le cas de figure suivant : Le coffre d'aujourd'hui n'est pas encore disponible. Alors le coffre d'hier est encore d'actualité ; s'il n'a pas encore été ouvert, alors le joueur peut le faire.
 
-Le timestamp `A`, n'a toutefois aucune utilité : Un nouveau coffre est généré toutes les 24h. Cela signifie que le temps maximum entre une ouverture et une génération de coffre est aussi de 24h. Or, à tout instant de la journée, n'importe quel moment de la journée d'avant-hier se situe à une distance de \> 24h. Ainsi, le coffre aura dans tous les cas été remplacé, soit par le coffre `T`, soit par le coffre `Y`.
+Le timestamp `A`, n'a toutefois aucune utilité : Un nouveau coffre est généré toutes les 24h. Cela signifie que le temps maximum entre une ouverture et une génération de coffre est aussi de 24h. Or, à tout instant de la journée d'aujourd'hui, n'importe quel moment de la journée d'avant-hier se situe à une distance de \> 24h. Ainsi, le coffre aura dans tous les cas été remplacé, soit par le coffre `T`, soit par le coffre `Y`.
 
 Comme `D` et `A` ne sont pas utiles, on peut supposer que tous les timestamps `<A` et `>D` ne le sont pas non plus.
 
