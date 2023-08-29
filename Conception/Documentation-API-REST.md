@@ -1788,6 +1788,7 @@ GET :closed_lock_with_key:
   "content":
   {
     "is_more_shareable": true/false,
+    "is_more_shareable_gold": true/false,
     "entities":
     [
       {
