@@ -12,4 +12,4 @@ Vous trouverez toutes les sources et références que nous avons utilisé pour c
 ### Back-end
 
 * Quel code de statut HTTP utiliser dans quel cas : https://auth0.com/blog/forbidden-unauthorized-http-status-codes/
-* Weighted Random Sampling (2005; Efraimidis, Spirakis)
+* Weighted Random Sampling (2005; Efraimidis, Spirakis) : http://utopia.duth.gr/~pefraimi/research/data/2007EncOfAlg.pdf
