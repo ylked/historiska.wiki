@@ -24,7 +24,7 @@ Pour simplifier les écritures, nous allons utiliser les notations suivantes :
 | Notation | définition |
 |----------|------------|
 | h | heure de l'ouverture des coffres (entier) |
-| m | minute de l'ouverture des coffres (entier |
+| m | minute de l'ouverture des coffres (entier) |
 | L | Timestamp de la dernière ouverture de coffre par l'utilisateur en question |
 | N | Timestamp actuel |
 
