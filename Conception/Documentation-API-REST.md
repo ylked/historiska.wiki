@@ -2022,7 +2022,34 @@ POST :closed_lock_with_key:
   "success": true,
   "status": 200,
   "error": null,
-  "message": "card activated successfully"
+  "message": "card activated successfully",
+  "content":
+  {
+    "id": "<card_id>",
+    "quantity": {card_quantity},
+    "is_gold": true/false,
+    "name": "<figure_name>",
+    "description": "<card_description>",
+    "code": "<card_code>",
+    "birth": "<birth_year>",
+    "death": "<death_year>",
+    "img": "<image_path>",
+    "category":
+    {
+      "id": "<category_id>",
+      "name": "<category_name>"
+    },
+    "country":
+    {
+      "id": "<country_id>",
+      "name": "<country_name>"
+    }, 
+    "continent":
+    {
+      "id": "<continent_id>",
+      "name": "<continent_name>"
+    }
+  }
 }
 ```
 </td>
