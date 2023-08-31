@@ -904,6 +904,140 @@ POST :closed_lock_with_key:
 </tr>
 </table>
 
+### Supprimer le compte 
+
+La suppression du compte nécessite une confirmation par e-mail. 
+
+#### Demande de suppression
+
+<table>
+<tr>
+<th>
+
+POST :closed_lock_with_key: 
+</th>
+<th>
+
+`/account/delete/initiate`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Permet d'initier la suppression du compte. Un e-mail avec un lien est alors envoyé par e-mail pour valider l'opération. </td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>
+
+* Token existant et valide
+* Compte vérifié
+</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>Aucun. </td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+
+```json
+{
+  "success": true,
+  "status": 200,
+  "error": null,
+  "message": "An e-mail with a link has been sent to your e-mail address. Click the link to validate the deletion of your account"
+}
+```
+
+</td>
+</tr>
+<tr>
+<td>Echec</td>
+<td>
+
+```json
+{
+  "success": false,
+  "status": 403,
+  "error": "FORBIDDEN",
+  "message": "Account must be verified."
+}
+```
+</td>
+</tr>
+</table>
+
+#### Validation de la suppression
+
+<table>
+<tr>
+<th>
+
+POST :closed_lock_with_key: 
+</th>
+<th>
+
+`/account/delete/validate`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>
+
+Permet de valider la suppression du compte à l'aide du code de confirmation reçu par e-mail. 
+
+**La suppression est définitive. Toutes les entités de carte possédées sont perdues et il n'est pas possible de les récupérer. Les codes de partages ne seront plus valides après la suppression**. Toutes les cartes partagées sont conservées si le transfert a effectivement eu lieu avant la suppression. 
+</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>
+* Token existant et valide 
+</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>
+
+```json
+{
+    "token": "<validation token>"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+```json
+{
+  "success": true,
+  "status": 200,
+  "error": null,
+  "message": "The account has been permanently deleted"
+}
+```
+</td>
+</tr>
+<tr>
+<td>Echec</td>
+<td>
+
+```json
+{
+  "success": false,
+  "status": 403,
+  "error": "FORBIDDEN",
+  "message": "Invalid confirmation code."
+}
+```
+</td>
+</tr>
+</table>
+
 ## Collection de cartes
 
 ### Liste des cartes existantes dans le jeu
