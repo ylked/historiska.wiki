@@ -995,6 +995,7 @@ Permet de valider la suppression du compte à l'aide du code de confirmation re�
 <td>Conditions</td>
 <td>
 * Token existant et valide 
+* Code de confirmation envoyé il y a moins de 15 minutes
 </td>
 </tr>
 <tr>
