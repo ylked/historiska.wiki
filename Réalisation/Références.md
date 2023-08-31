@@ -8,6 +8,7 @@ Vous trouverez toutes les sources et références que nous avons utilisé pour c
 - Effet métallique doré: https://codepen.io/chilliconcode/pen/OWxqYR
 - Ouverture / Fermeture pop-up : https://codepen.io/chriscoyier/pen/WpaWBv
 - Gestion des formulaires : https://vee-validate.logaretm.com/v4/
+- Persistance des stores pinia : https://www.vuemastery.com/blog/refresh-proof-your-pinia-stores/
 
 ### Back-end
 
