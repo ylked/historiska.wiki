@@ -904,9 +904,9 @@ POST :closed_lock_with_key:
 </tr>
 </table>
 
-### Supprimer le compte 
+### Supprimer le compte
 
-La suppression du compte nécessite une confirmation par e-mail. 
+La suppression du compte nécessite une confirmation par e-mail.
 
 #### Demande de suppression
 
@@ -914,7 +914,7 @@ La suppression du compte nécessite une confirmation par e-mail.
 <tr>
 <th>
 
-POST :closed_lock_with_key: 
+POST :closed_lock_with_key:
 </th>
 <th>
 
@@ -923,7 +923,7 @@ POST :closed_lock_with_key:
 </tr>
 <tr>
 <td>Description</td>
-<td>Permet d'initier la suppression du compte. Un e-mail avec un lien est alors envoyé par e-mail pour valider l'opération. </td>
+<td>Permet d'initier la suppression du compte. Un e-mail avec un lien est alors envoyé par e-mail pour valider l'opération.</td>
 </tr>
 <tr>
 <td>Conditions</td>
@@ -935,12 +935,11 @@ POST :closed_lock_with_key:
 </tr>
 <tr>
 <td>Paramètres</td>
-<td>Aucun. </td>
+<td>Aucun.</td>
 </tr>
 <tr>
 <td>Réussite</td>
 <td>
-
 
 ```json
 {
@@ -950,7 +949,6 @@ POST :closed_lock_with_key:
   "message": "An e-mail with a link has been sent to your e-mail address. Click the link to validate the deletion of your account"
 }
 ```
-
 </td>
 </tr>
 <tr>
@@ -975,7 +973,7 @@ POST :closed_lock_with_key:
 <tr>
 <th>
 
-POST :closed_lock_with_key: 
+POST :closed_lock_with_key:
 </th>
 <th>
 
@@ -986,14 +984,15 @@ POST :closed_lock_with_key:
 <td>Description</td>
 <td>
 
-Permet de valider la suppression du compte à l'aide du code de confirmation reçu par e-mail. 
+Permet de valider la suppression du compte à l'aide du code de confirmation reçu par e-mail.
 
-**La suppression est définitive. Toutes les entités de carte possédées sont perdues et il n'est pas possible de les récupérer. Les codes de partages ne seront plus valides après la suppression**. Toutes les cartes partagées sont conservées si le transfert a effectivement eu lieu avant la suppression. 
+**La suppression est définitive. Toutes les entités de carte possédées sont perdues et il n'est pas possible de les récupérer. Les codes de partages ne seront plus valides après la suppression**. Toutes les cartes partagées sont conservées si le transfert a effectivement eu lieu avant la suppression.
 </td>
 </tr>
 <tr>
 <td>Conditions</td>
 <td>
+
 * Token existant et valide 
 * Code de confirmation envoyé il y a moins de 15 minutes
 </td>
@@ -1030,11 +1029,28 @@ Permet de valider la suppression du compte à l'aide du code de confirmation re�
 ```json
 {
   "success": false,
-  "status": 403,
-  "error": "FORBIDDEN",
+  "status": 404,
+  "error": "NOT FOUND",
   "message": "Invalid confirmation code."
 }
 ```
+
+<table>
+<tr>
+<td>
+
+```json
+{
+  "success": false,
+  "status": 403,
+  "error": "FORBIDDEN",
+  "message": "Expired confirmation code"
+}
+```
+</td>
+</tr>
+</table>
+
 </td>
 </tr>
 </table>
