@@ -34,7 +34,7 @@ Une fois tous les containers allumés et fonctionnels, les différents services 
 
 #### Configuration automatique
 
-Un script bash de déploiement local automatique est disponible sous `/data/auto-deployment.sh`. Il suffit de l'exécuter pour démarrer l'application. 
+Un script bash (Linux/macOS) de déploiement local automatique est disponible sous `/data/auto-deployment.sh`. Il suffit de l'exécuter pour démarrer l'application. 
 
 #### Configuration manuelle
 
@@ -63,7 +63,7 @@ DB_PASSWORD=admin
 
 ##### Génération de la clé d'application
 
-Finalement, il est nécessaire de générer une clé d'application. Pour cela, il faut lancer la commande suivante dans un terminal, après avoir démarrer les containers docker :
+Ensuite, il est nécessaire de générer une clé d'application. Pour cela, il faut lancer la commande suivante dans un terminal, après avoir démarrer les containers docker :
 
 ```bash
 docker exec historiska-api-server sh -c "php artisan key:generate"
@@ -75,10 +75,9 @@ Le message suivant devrait s'afficher :
 INFO  Application key set successfully.
 ```
 
-
 ##### Créer la base de données
 
-Avant d'utiliser l'application, il faut créer la base de données. Laravel est capable de s'en occuper. Pour ceci, il est simplement nécessaire de lancer la commande suivante : 
+Avant d'utiliser l'application, il faut créer la base de données. Laravel est capable de s'en occuper. Pour ceci, il est simplement nécessaire de lancer la commande suivante :
 
 ```bash
 docker exec historiska-api-server sh -c "php artisan migrate --force"
@@ -86,7 +85,7 @@ docker exec historiska-api-server sh -c "php artisan migrate --force"
 
 ##### Peupler la base de données
 
-Afin que le projet fonctionne correctement, il est bien évidemment nécessaire que la base de données contiennent des cartes à collectionner. Le script python `/data/generate.py` permet de récupérer les données du fichier `/data/personnages.csv` et de les ajouter à la base de données via l'API. Ainsi, il est nécessaire de créer un token d'authentification et **de l'ajouter en tant que variable d'environnement `HISTORISKA_API_KEY`**. Pour rappel, il est possible d'obtenir un token en effectuer une requête sur l'endpoint `/login` de l'API, selon la [documentation](https://gitlab-etu.ing.he-arc.ch/isc/2023-24/niveau-3/3281.1-projet-p3-hes-ete-il/gr-4-historiska/historiska/-/wikis/Conception/Documentation-API-REST). 
+Afin que le projet fonctionne correctement, il est bien évidemment nécessaire que la base de données contiennent des cartes à collectionner. Le script python `/data/generate.py` permet de récupérer les données du fichier `/data/personnages.csv` et de les ajouter à la base de données via l'API. Ainsi, il est nécessaire de créer un token d'authentification et **de l'ajouter en tant que variable d'environnement `HISTORISKA_API_KEY`**. Pour rappel, il est possible d'obtenir un token en effectuer une requête sur l'endpoint `/login` de l'API, selon la [documentation](https://gitlab-etu.ing.he-arc.ch/isc/2023-24/niveau-3/3281.1-projet-p3-hes-ete-il/gr-4-historiska/historiska/-/wikis/Conception/Documentation-API-REST).
 
 De plus, il est impératif que l'utilisateur utilisé possède le rôle `admin`. Pour ceci, il est nécessaire de manipuler la base de données _à la main_ et de changer l'attribut `user.is_admin` de 0 vers 1.
 
