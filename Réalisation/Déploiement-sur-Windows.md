@@ -27,7 +27,7 @@ docker run --rm hello-world
 
 ![image](uploads/f15d7c8ba2bcbff2aeb9b4aa7c1da0f8/image.png)
 
-#### IMPORTANT (Windows) : vérifier le mapping des volumes 
+#### IMPORTANT (Hyper-V) : vérifier le mapping des volumes 
 
 Sur Windows, il n'est pas rare que les volumes montés avec docker ne fonctionnent pas correctement. Si docker fonctionne avec Hyper-V (au lieu de WSL2), il est nécessaire d'autoriser l'accès aux dossier utilisés. Dans Docker Desktop, aller dans Settings, Resources puis File Sharing, et ajouter le dossier `historiska` entier. 
 
