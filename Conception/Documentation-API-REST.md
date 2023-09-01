@@ -92,7 +92,7 @@ GET (:closed_lock_with_key:)
 </th>
 <th>
 
-`/check/token`
+`/token/check`
 </th>
 </tr>
 <tr>
