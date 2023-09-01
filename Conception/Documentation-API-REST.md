@@ -80,6 +80,57 @@ Les tokens d'authentification expirent après **120 minutes**.
 
 Ce token doit être spécifié dans le **header** de la requête, dans le champ `Authorization`. Si le token n'est pas/plus valable, le serveur répond avec le code `401 UNAUTHORIZED`. Il est alors nécessaire de se reconnecter.
 
+Il est possible de vérifier si un token a expiré sur la route `/check/token/` : 
+
+### Vérifier si le token a expiré 
+
+<table>
+<tr>
+<th>
+
+POST (:closed_lock_with_key:) 
+</th>
+<th>
+
+`/check/token`
+</th>
+</tr>
+<tr>
+<td>Description</td>
+<td>Permet de vérifier si un token a expiré. </td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>Aucune. </td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>Aucun.</td>
+</tr>
+<tr>
+<td>Réussite</td>
+<td>
+
+```json
+{
+  "success" : true,
+  "status": 200,
+  "error": null,
+  "message": "success",
+  "content":
+  {
+    "valid": true/false,
+  }
+}
+```
+</td>
+</tr>
+<tr>
+<td>Echec</td>
+<td>N/A</td>
+</tr>
+</table>
+
 ## Code d'erreurs communs
 
 ### Réponse en cas de token invalide
@@ -993,7 +1044,7 @@ Permet de valider la suppression du compte à l'aide du code de confirmation re�
 <td>Conditions</td>
 <td>
 
-* Token existant et valide 
+* Token existant et valide
 * Code de confirmation envoyé il y a moins de 15 minutes
 </td>
 </tr>
