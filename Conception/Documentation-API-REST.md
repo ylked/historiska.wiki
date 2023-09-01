@@ -80,15 +80,15 @@ Les tokens d'authentification expirent après **120 minutes**.
 
 Ce token doit être spécifié dans le **header** de la requête, dans le champ `Authorization`. Si le token n'est pas/plus valable, le serveur répond avec le code `401 UNAUTHORIZED`. Il est alors nécessaire de se reconnecter.
 
-Il est possible de vérifier si un token a expiré sur la route `/check/token/` : 
+Il est possible de vérifier si un token a expiré sur la route `/check/token/` :
 
-### Vérifier si le token a expiré 
+### Vérifier si le token a expiré
 
 <table>
 <tr>
 <th>
 
-POST (:closed_lock_with_key:) 
+GET (:closed_lock_with_key:)
 </th>
 <th>
 
@@ -97,11 +97,11 @@ POST (:closed_lock_with_key:)
 </tr>
 <tr>
 <td>Description</td>
-<td>Permet de vérifier si un token a expiré. </td>
+<td>Permet de vérifier si un token a expiré.</td>
 </tr>
 <tr>
 <td>Conditions</td>
-<td>Aucune. </td>
+<td>Aucune.</td>
 </tr>
 <tr>
 <td>Paramètres</td>
