@@ -169,7 +169,7 @@ python3 generate.py
 
 Vérifier que les requêtes sont acceptées par le serveur : 
 
-
+![](uploads/e29926b7699371e1172b5ae0ba93f342/Asset_1.png)
 
 Pour vérifier que tout s'est bien passé, se rendre sur Adminer (http://localhost:8080) et se connecter à l'aide des identifiants suivants : 
 
