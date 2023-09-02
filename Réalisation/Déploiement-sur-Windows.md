@@ -167,7 +167,11 @@ cd data
 python3 generate.py
 ```
 
-Certains messages d'erreurs peuvent apparaitre. Cela ne devrait pas être un problème. Pour vérifier que tout s'est bien passé, se rendre sur Adminer (http://localhost:8080) et se connecter à l'aide des identifiants suivants : 
+Vérifier que les requêtes sont acceptées par le serveur : 
+
+
+
+Pour vérifier que tout s'est bien passé, se rendre sur Adminer (http://localhost:8080) et se connecter à l'aide des identifiants suivants : 
 
 | Champ    | Valeur     |
 | -------- | ---------- |
