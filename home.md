@@ -32,10 +32,8 @@
 - [Slides](Délivrables/Slides)
 - [Vidéo de démonstration 🎬](https://youtu.be/vKqdun5Wcng)
 - [Exécutable final :globe_with_meridians:](https://historiska.ch)
-- [Manuel utilisateur](Délivrables/Manuel utilisateur)
-- [Manuel développeur](Délivrables/Manuel développeur)
+- [Manuel utilisateur](Réalisation/Démarrer le projet)
 
 ## Documentation
-- [Démarrer le projet](Réalisation/Démarrer le projet)
 - [Références](Réalisation/Références)
 
