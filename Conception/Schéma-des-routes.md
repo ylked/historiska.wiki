@@ -7,9 +7,9 @@
 | Register | `/register` | GET | Affiche le formulaire d'inscription |
 | Profil | `/account`| GET | Affiche les informations du compte utilisateur |
 | Activate Account | `/account/activate` | GET | Affiche le message pour activer le compte utilisateur |
-| Forget Pass | `/account/password/forget` | GET | Affiche le formulaire de réinitialisation du mot de passe |
-| Update Pass | `/account/password/update` | GET | Affiche le formulaire de modification du mot de passe |
-| Update Mail | `/account/mail/update` | GET | Affiche le formulaire de modification de l'adresse e-mail |
+| Activate Account by link | `/account/activate/:code` | GET | Affiche la page d'activation du compte via le lien de l'e-mail |
+| Forget Pass | `/password/forget` | GET | Affiche le formulaire de réinitialisation du mot de passe |
+| New pass | `/account/recovery/:token` | GET | Affiche le formulaire pour configurer un nouveau mot de passe après l'avoir oublié |
 | Collection | `/collection` | GET | Affiche la collection de cartes de l'utilisateur |
 | Print | `/collection/print` | GET | Exporte les cartes dans un format imprimable |
 | Enter card transfer code | `/code` | GET | Affiche le formulaire permettant d'entrer le code de transfert |
