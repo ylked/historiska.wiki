@@ -31,7 +31,7 @@
 
 - [Slides](Délivrables/Slides)
 - [Vidéo de démonstration 🎬](https://youtu.be/vKqdun5Wcng)
-- [Exécutable final](Délivrables/Exécutable final)
+- [Exécutable final :globe_with_meridians:](Délivrables/Exécutable final)
 - [Manuel utilisateur](Délivrables/Manuel utilisateur)
 - [Manuel développeur](Délivrables/Manuel développeur)
 
