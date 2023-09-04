@@ -15,22 +15,7 @@
 | Enter card transfer code | `/code` | GET | Affiche le formulaire permettant d'entrer le code de transfert |
 | Reward pack | `/reward` | GET | Affiche le pack à ouvrir si pas encore ouvert |
 | Player Ranking | `/ranking` | GET | Affiche le classement des joueurs |
+| 404 Not Found | `/404` | GET| Affiche la page d'error 404 |
 
 # Requête
-| Route name | URL| HTTP Verb | Description |
-| ------ | ------ | ------ | ------ |
-| Login  | `/login` | POST | Authentification de l'utilisateur |
-| Register | `/register` | POST | Créer un nouvel utilisateur |
-| Account | `/account` | GET | Informations nécessaires pour le compte utilisateur (nom d'utilisateurm adresse e-mail)|
-| Activate Account | `/account/:id/activate` | PUT | Mise à jour du champ d'activation du compte |
-| Username | `/account/username` | GET | Récupère le nom d'utilisateur |
-| UserMail | `/account/usermail` | GET | Récupère l'adresse e-mail |
-| Update Mail | `/account/mail/update` | PUT | Mise à jour de l'adresse e-mail |
-| Update Pass | `/account/password/update` | PUT | Mise à jour du mot de passe |
-| Card  | `/cards` | GET | Récupère les informations de toutes cartes |
-| Cards categories | `/cards/categories` | GET | Récupère toutes les catégories de cartes existantes |
-| Transfer card generate | `/cards/:id/transfert/code/generate` | GET | Génère un code de transfert pour la carte |
-| Transfer card delete code | `/cards/:id/transfert/code/delete` | DELETE | Suppression du code de transfert de la carte |
-| Reward | `/reward/` | POST | Demande s'il y a une récompense |
-| Reward opening | `/reward/opening` | PUT | Mise à jour de la récompense (ouverture) |
-| Enter code | `/code/add` | PUT | Mise à jour de la propriété de la carte |
+La liste détaillée des routes pour effectuer les requêtes sur l'API se trouve sous [Documentation API REST](https://gitlab-etu.ing.he-arc.ch/isc/2023-24/niveau-3/3281.1-projet-p3-hes-ete-il/gr-4-historiska/historiska/-/wikis/Conception/Documentation-API-REST)
