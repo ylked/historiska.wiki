@@ -9,6 +9,7 @@ Vous trouverez toutes les sources et références que nous avons utilisé pour c
 - Ouverture / Fermeture pop-up : https://codepen.io/chriscoyier/pen/WpaWBv
 - Gestion des formulaires : https://vee-validate.logaretm.com/v4/
 - Persistance des stores pinia : https://www.vuemastery.com/blog/refresh-proof-your-pinia-stores/
+- Fetch Javascript : https://medium.com/swlh/restful-api-design-get-post-put-patch-delete-a-walkthrough-with-javascripts-fetch-api-e37a8416e2a0
 
 ### Back-end
 
