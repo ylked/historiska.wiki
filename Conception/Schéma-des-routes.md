@@ -11,11 +11,11 @@
 | Forget Pass | `/password/forget` | GET | Affiche le formulaire de réinitialisation du mot de passe |
 | New pass | `/account/recovery/:token` | GET | Affiche le formulaire pour configurer un nouveau mot de passe après l'avoir oublié |
 | Collection | `/collection` | GET | Affiche la collection de cartes de l'utilisateur |
-| Print | `/collection/print` | GET | Exporte les cartes dans un format imprimable |
 | Enter card transfer code | `/code` | GET | Affiche le formulaire permettant d'entrer le code de transfert |
 | Reward pack | `/reward` | GET | Affiche le pack à ouvrir si pas encore ouvert |
-| Player Ranking | `/ranking` | GET | Affiche le classement des joueurs |
 | 404 Not Found | `/404` | GET| Affiche la page d'error 404 |
+| :warning: Print | `/collection/print` | GET | Exporte les cartes dans un format imprimable (:warning: cette route n'a pas été implémentée) |
+| :warning: Player Ranking | `/ranking` | GET | Affiche le classement des joueurs (:warning: cette route n'a pas été implémentée)|
 
 # Requête
 La liste détaillée des routes pour effectuer les requêtes sur l'API se trouve sous [Documentation API REST](https://gitlab-etu.ing.he-arc.ch/isc/2023-24/niveau-3/3281.1-projet-p3-hes-ete-il/gr-4-historiska/historiska/-/wikis/Conception/Documentation-API-REST)
