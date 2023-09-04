@@ -32,7 +32,7 @@
 - [Slides](Délivrables/Slides)
 - [Vidéo de démonstration 🎬](https://youtu.be/vKqdun5Wcng)
 - [Exécutable final :globe_with_meridians:](https://historiska.ch)
-- [Manuel utilisateur](Réalisation/Démarrer le projet)
+- [Manuel utilisateur 📖](Réalisation/Démarrer le projet)
 
 ## Documentation
 - [Références](Réalisation/Références)
