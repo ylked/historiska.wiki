@@ -1,10 +1,8 @@
 Composants:
-- Boutons
 - Formulaires
 - Modals
-- Carte face visible
-- Carte masquée (pas encore débloquée)
-- Catégorie
+- Cartes
+- Catégories
 - Toggle et input pour l'activation du transfert
 - Titre
 	
@@ -16,4 +14,6 @@ Vues :
 - Login
 - Register
 - Account
-- Ranking
+- Activate account
+- Recover account
+- 404
