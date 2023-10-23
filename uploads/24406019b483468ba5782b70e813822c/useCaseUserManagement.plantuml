@@ -1,0 +1,38 @@
+@startuml
+top to bottom direction
+
+' ACTORS
+actor User
+actor Visitor
+
+
+' USE CASES AND SYSTEM
+package Register {
+    usecase "register" as register
+}
+
+package Login {
+    usecase "login" as login
+}
+
+package Profil {
+    usecase "Update email" as updateEmail
+    usecase "Update password" as updatePassword 
+}
+
+
+' RELATIONSHIPS BETWEEN ACTORS
+Visitor <|-- User
+
+' RELATIONSHIPS BETWEEN ACTORS AND USE CASES
+User --> updateEmail
+User --> updatePassword
+
+Visitor -right-> login
+Visitor -right-> register
+
+' RELATIONSHIPS BETWEEN USE CASES
+register <-right. login: include
+updateEmail .-up-> login: include
+updatePassword .-up-> login: include
+@enduml

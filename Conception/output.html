@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Documentation-API-REST</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+[[_TOC_]] ## Exemple
+<table>
+<thead>
+<tr class="header">
+<th>GET/POST</th>
+<th>`/`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>```json { "param-n": "a query parameter", ... } ```</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"success", "content": { "result1": "value1", "result2": "value2", ... },
+} ```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>```json { "success": false, "status": 4xx, "error": "status code
+title", "message": "error description" } ```</td>
+</tr>
+</tbody>
+</table>
+--- ## Authentification des requêtes Sur les endpoints sécurisés (icône
+:closed_lock_with_key: ), il est nécessaire de fournir un token
+d'authentification valable. Celui-ci peut être obtenu sur `/login` à
+l'aide des informations d'authentification classiques (nom
+d'utilisateur/e-mail + mot de passe). Les tokens d'authentification
+expirent après **120 minutes**. Ce token doit être spécifié dans le
+**header** de la requête, dans le champ `Authorization`. Si le token
+n'est pas/plus valable, le serveur répond avec le code `401
+UNAUTHORIZED`. Il est alors nécessaire de se reconnecter. Il est
+possible de vérifier si un token a expiré sur la route `/check/token/` :
+### Vérifier si le token a expiré
+<table>
+<thead>
+<tr class="header">
+<th>GET (:closed_lock_with_key:)</th>
+<th>`/token/check`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Permet de vérifier si un token a expiré.</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>Aucune.</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>Aucun.</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success" : true, "status": 200, "error": null, "message":
+"success", "content": { "valid": true/false, } } ```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>N/A</td>
+</tr>
+</tbody>
+</table>
+## Code d'erreurs communs ### Réponse en cas de token invalide ```json {
+"success": false, "status": 401, "error": "UNAUTHORIZED", "message":
+"Invalid token" } ``` Pour des raisons de simplification, les cas
+d'échec dû au token invalide ne sont pas précisés dans la documentation
+ci-dessous. ### Réponse en cas de paramètres manquants ou payload
+malformé Si un paramètre requis est manquant ou si le payload est
+malformé (par exemple JSON invalide), le serveur renvoie le code `400
+BAD REQUEST`. ```plaintext { "success": false, "status": 400, "error":
+"BAD REQUEST", "message": " * Invalid JSON * Missing required parameter
+" } ``` ## Inscription et authentification ### Connexion La connexion
+permet d'obtenir un nouveau token d'authentification afin d'effectuer
+des requêtes sur les endpoints _sécurisés_ (qui nécessitent une
+connexion valide).
+<table>
+<thead>
+<tr class="header">
+<th>POST</th>
+<th>`/login`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Génération d'un nouveau token d'authentification.</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>Aucune.</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>```json { "id": " or ", "password": "" } ```</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true, "status": 200, "error": null "message":
+"Login successful. New auth token has been issued." "content": {
+"token": "", "expires_at": "", "verified": / }, } ```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>```json { "success": false, "status": 401, "error": "UNAUTHORIZED",
+"message": "incorrect login informations" } ```</td>
+</tr>
+</tbody>
+</table>
+### Déconnexion
+<table>
+<thead>
+<tr class="header">
+<th>POST :closed_lock_with_key:</th>
+<th>`/logout`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Déconnexion de l'application et suppression (invalidation) du token
+d'authentification</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>Token existant et valide.</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>Aucun.</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true "status": 200, "error": null, "message":
+"Logout successful" } ```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>N/A</td>
+</tr>
+</tbody>
+</table>
+### Inscription
+<table>
+<thead>
+<tr class="header">
+<th>POST</th>
+<th>`/register`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Inscription à l'application</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>Aucune.</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>```json { "username": "", "email": "", "password": "" } ```</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"The account has been successfully created", "content": { "token": "",
+"expires_at": "", "verified": false }, } ```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>```json { "success": false, "status": 403, "error": "FORBIDDEN",
+"message": " * Username already taken / * Username contains forbidden
+characters / * E-mail format is invalid / * Password is too weak / *
+Password contains forbidden characters" } ```</td>
+</tr>
+</tbody>
+</table>
+### Vérification de la disponibilité de l'e-mail ou du nom d'utilisateur
+<table>
+<thead>
+<tr class="header">
+<th>GET</th>
+<th>`/availability/username/{username}`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Vérifie si le nom d'utilisateur spécifié est déjà utilisé par un
+autre compte et si le format est valide. Utile au moment de
+l'inscription.</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>Aucune.</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>Aucun.</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"Username availability and validity checked successfully", "content": {
+"is_available": true/false, "is_valid": true/false }, } ```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>N/A</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>GET</th>
+<th>`/availability/email/{email}`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Vérifie si l'adresse e-mail spécifiée est déjà utilisée par un autre
+compte et si le format est valide. Utile au moment de
+l'inscription.</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>Aucune.</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>Aucun.</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"E-mail availability and validity checked successfully", "content": {
+"is_available": true/false, "is_valid": true/false }, } ```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>N/A</td>
+</tr>
+</tbody>
+</table>
+### Activation du compte
+<table>
+<thead>
+<tr class="header">
+<th>POST</th>
+<th>`/account/activate/verify/{verification_code}`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Déclenche la vérification du compte pour confirmer l'adresse
+e-mail.</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>Le compte doit ne pas avoir été vérifié.</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>Aucun.</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"Account successfully verified" } ```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>```json { "success": false, "status": 404, "error": "NOT FOUND",
+"message": "Invalid verification code" } ```</td>
+</tr>
+</tbody>
+</table>
+### Renvoi de l'e-mail de confirmation
+<table>
+<thead>
+<tr class="header">
+<th>POST :closed_lock_with_key:</th>
+<th>`/account/activate/resend`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Permet le renvoi de l'e-mail de confirmation afin d'activer le
+compte.</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>* Token existant et valide * Compte pas encore activé * Dernier
+e-mail envoyé il y a plus de 2 minutes</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>Aucun.</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"e-mail sent successfully" } ```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>```json { "success": false, "status": 403, "error": "FORBIDDEN",
+"message": "Account already active" } ``` ```json { "success": false,
+"status": 429, "error": "TOO MANY REQUESTS", "message": "E-mail sent
+less than 2 minutes ago" } ```</td>
+</tr>
+</tbody>
+</table>
+### Mot de passe oublié
+<table>
+<thead>
+<tr class="header">
+<th>POST</th>
+<th>`/forgot`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Permet d'envoyer un e-mail de récupération du mot de passe</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>* E-mail ou nom d'utilisateur valide * Dernier e-mail de
+récupération envoyé il y a plus de 2 minutes **(Pour plus de sécurité,
+le serveur renvoie `200 SUCCESS` dans tous les cas)**</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>```json { "id": " or " } ```</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"If the username or e-mail address exists, an e-mail with instruction to
+recover your account has been sent to you." } ```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>N/A</td>
+</tr>
+</tbody>
+</table>
+### Récupération du compte
+<table>
+<thead>
+<tr class="header">
+<th>POST</th>
+<th>`/recover`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Permet de changer son mot de passe en cas d'oubli via un code
+temporaire précédemment envoyé par e-mail</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>* Code de récupération existant et valide (**expiration après 15
+minutes**) * Nouveau mot de passe fort * Nouveau mot de passe différent
+du précédent</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>```json { "token": "", "password": "" } ```</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"password successfully reset" } ```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>```json { "success": false, "status": 403, "error": "FORBIDDEN",
+"message": " * New password contains forbidden characters / * New
+password is too weak / * New password must be different than current one
+" } ```</td>
+</tr>
+</tbody>
+</table>
+## Gestion du compte ### Récupération des informations de l'utilisateur
+<table>
+<thead>
+<tr class="header">
+<th>GET :closed_lock_with_key:</th>
+<th>`/account/get`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Permet de récupérer le nom d'utilisateur et l'e-mail d'un
+utilisateur</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>Token existant et valide.</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>Aucun.</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"success", "content": { "username": "", "email": "", "is_verified":
+true/false }, } ```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>N/A</td>
+</tr>
+</tbody>
+</table>
+### Mise à jour de l'adresse e-mail
+<table>
+<thead>
+<tr class="header">
+<th>POST :closed_lock_with_key:</th>
+<th>`/account/update/email`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Permet de modifier l'adresse e-mail de l'utilisateur.</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>* Nouvel e-mail pas encore utilisé * Token existant et valide</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>```plaintext { "email": "" } ```</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"e-mail successfully updated" } ```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>```json { "success": false, "status": 403, "error": "FORBIDDEN",
+"message": " * E-mail format is invalid / * E-mail is already taken " }
+```</td>
+</tr>
+</tbody>
+</table>
+### Mise à jour du nom d'utilisateur
+<table>
+<thead>
+<tr class="header">
+<th>POST :closed_lock_with_key:</th>
+<th>`/account/update/username`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Permet de modifier le nom d'utilisateur.</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>* Nouveau nom d'utilisateur pas encore utilisé * Token existant et
+valide * Adresse e-mail vérifiée</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>```plaintext { "username": "" } ```</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"username successfully updated" } ```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>```json { "success": false, "status": 400, "error": "BAD REQUEST",
+"message": " * Username contains forbidden characters / * Username is
+already taken " } ``` ```plaintext { "success": false, "status": 403,
+"error": "FORBIDDEN", "message": "Account must be verified to change
+username" } ```</td>
+</tr>
+</tbody>
+</table>
+### Mise à jour du mot de passe
+<table>
+<thead>
+<tr class="header">
+<th>POST :closed_lock_with_key:</th>
+<th>`/account/update/password`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Permet de mettre à jour le mot de passe de l'utilisateur.</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>* Nouveau mot de passe fort * Nouveau mot de passe différent du
+précédent * <span dir="">Token existant et valide</span> * <span
+dir="">Adresse e-mail vérifiée</span></td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>```json { "password": "" } ```</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"password successfully updated" } ```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>```json { "success": false, "status": 403, "error": "FORBIDDEN",
+"message": " * New password contains forbidden characters / * New
+password is too weak / * New password must be different than current one
+* Account must be verified to change password " } ```</td>
+</tr>
+</tbody>
+</table>
+### Supprimer le compte La suppression du compte nécessite une
+confirmation par e-mail. #### Demande de suppression
+<table>
+<thead>
+<tr class="header">
+<th>POST :closed_lock_with_key:</th>
+<th>`/account/delete/initiate`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Permet d'initier la suppression du compte. Un e-mail avec un lien
+est alors envoyé par e-mail pour valider l'opération.</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>* Token existant et valide * Compte vérifié</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>Aucun.</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"An e-mail with a link has been sent to your e-mail address. Click the
+link to validate the deletion of your account" } ```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>```json { "success": false, "status": 403, "error": "FORBIDDEN",
+"message": "Account must be verified." } ```</td>
+</tr>
+</tbody>
+</table>
+#### Validation de la suppression
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>POST :closed_lock_with_key:</th>
+<th>`/account/delete/validate`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Permet de valider la suppression du compte à l'aide du code de
+confirmation reçu par e-mail. **La suppression est définitive. Toutes
+les entités de carte possédées sont perdues et il n'est pas possible de
+les récupérer. Les codes de partages ne seront plus valides après la
+suppression**. Toutes les cartes partagées sont conservées si le
+transfert a effectivement eu lieu avant la suppression.</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>* Token existant et valide * Code de confirmation envoyé il y a
+moins de 15 minutes</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>```json { "token": "" } ```</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"The account has been permanently deleted" } ```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>```json { "success": false, "status": 404, "error": "NOT FOUND",
+"message": "Invalid confirmation code." } ```
+<table>
+<tbody>
+<tr class="odd">
+<td>```json { "success": false, "status": 403, "error": "FORBIDDEN",
+"message": "Expired confirmation code" } ```</td>
+</tr>
+</tbody>
+</table></td>
+</tr>
+</tbody>
+</table>
+## Collection de cartes ### Liste des cartes existantes dans le jeu
+<table>
+<thead>
+<tr class="header">
+<th>GET</th>
+<th>`/list/all`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Permet de récupérer la liste de toutes les cartes existantes dans le
+jeu</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>Aucune.</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>Aucun.</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"success", "content": { "cards": [ { "id": "", "name": "",
+"description": "", "code": "", "birth": "", "death": "", "img": "",
+"category": { "id": "", "name": "" }, "country": { "id": "", "name": ""
+}, "continent": { "id": "", "name": "" } }, { ... } ] } } ```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>N/A</td>
+</tr>
+</tbody>
+</table>
+### Liste des cartes possédées
+<table>
+<thead>
+<tr class="header">
+<th>GET :closed_lock_with_key:</th>
+<th>`/collection`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Permet de récupérer la liste de toutes les cartes</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>Token existant et valide</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>Aucun.</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"success", "content": { "cards": [ { "id": "", "quantity":
+{card_quantity}, "is_gold": true/false, "name": "", "description": "",
+"code": "", "birth": "", "death": "", "img": "", "category": { "id": "",
+"name": "" }, "country": { "id": "", "name": "" }, "continent": { "id":
+"", "name": "" } }, { ... } ], "entities": { "": [ { "entity_id": "",
+"is_shared": true/false, "share_code": " or null", "is_gold": true/false
+}, { ... } ], "": [ ... ], ... } } } ```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>N/A</td>
+</tr>
+</tbody>
+</table>
+### Liste des entités possédées d'une carte en particulier
+<table>
+<thead>
+<tr class="header">
+<th>GET :closed_lock_with_key:</th>
+<th>`/entities/{card_id}`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Permet de récupérer la liste des entités de cartes possédées par
+l'utilisateur.</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>* Token existant et valide * Identifiant de carte valide * Carte
+possédée par l'utilisateur (min. 1 exemplaire)</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>Aucun.</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"success", "content": { "entities": [ { "entity_id": "", "is_shared":
+true/false, "share_code": " or null", "is_gold": true/false }, { ... } ]
+} } ```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>```json { "success": false, "status": 403, "error": "FORBIDDEN",
+"message": "Card is not owned by user" } ``` ```json { "success": false,
+"status": 404, "error": "NOT FOUND", "message": "Invalid card ID" }
+```</td>
+</tr>
+</tbody>
+</table>
+### Liste des catégories
+<table>
+<thead>
+<tr class="header">
+<th>GET :closed_lock_with_key:</th>
+<th>`/categories`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Récupère la liste de toutes les catégories de cartes
+existantes.</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>Token existant et valide</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>Aucun.</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"success", "content": { "categories": [ { "id": "", "name": "",
+"owned_qty": "", "total_qty": "", "completion_percent": "" }, ... ] } }
+```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>N/A</td>
+</tr>
+</tbody>
+</table>
+### <span dir="">Liste des </span>pays
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><div>
+<span dir="">GET</span> :closed_lock_with_key:
+</div></th>
+<th><div>
+`/countries`
+</div></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><div>
+<span dir="">Description</span>
+</div></td>
+<td><div>
+<span dir="">Récupère la liste de tous les pays de cartes
+existantes.</span>
+</div></td>
+</tr>
+<tr class="even">
+<td><div>
+<span dir="">Conditions</span>
+</div></td>
+<td><div>
+<span dir="">Token existant et valide</span>
+</div></td>
+</tr>
+<tr class="odd">
+<td><div>
+<span dir="">Paramètres</span>
+</div></td>
+<td>Aucun.</td>
+</tr>
+<tr class="even">
+<td><div>
+<span dir="">Réussite</span>
+</div></td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"success", "content": { "countries": [ { "id": "", "name": "",
+"owned_qty": "", "total_qty": "", "completion_percent": "" "continent":
+{ "id": "", "name": "" }, }, ... ] } } ```</td>
+</tr>
+<tr class="odd">
+<td><div>
+<span dir="">Echec</span>
+</div></td>
+<td><div>
+<span dir="">N/A</span>
+</div></td>
+</tr>
+</tbody>
+</table>
+### <span dir="">Liste des </span>continents
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><div>
+<span dir="">GET</span> :closed_lock_with_key:
+</div></th>
+<th>`/continents`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><div>
+<span dir="">Description</span>
+</div></td>
+<td><div>
+<span dir="">Récupère la liste de tousles continents de cartes
+existantes.</span>
+</div></td>
+</tr>
+<tr class="even">
+<td><div>
+<span dir="">Conditions</span>
+</div></td>
+<td><div>
+<span dir="">Token existant et valide</span>
+</div></td>
+</tr>
+<tr class="odd">
+<td><div>
+<span dir="">Paramètres</span>
+</div></td>
+<td>Aucun.</td>
+</tr>
+<tr class="even">
+<td><div>
+<span dir="">Réussite</span>
+</div></td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"success", "content": { "continents": [ { "id": "", "name": "",
+"owned_qty": "", "total_qty": "", "completion_percent": "" }, ... ] } }
+```</td>
+</tr>
+<tr class="odd">
+<td><div>
+<span dir="">Echec</span>
+</div></td>
+<td><div>
+<span dir="">N/A</span>
+</div></td>
+</tr>
+</tbody>
+</table>
+### Liste des cartes possédées dans une catégorie en particulier
+<table>
+<thead>
+<tr class="header">
+<th>GET :closed_lock_with_key:</th>
+<th>`/collection/filter/category/{category_id}`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Permet d'obtenir la liste des cartes possédées dans une catégorie en
+particulier</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>Token existant et valide</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>Aucun.</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>voir `/collection`</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>```json { "success": false, "status": 404, "error": "NOT FOUND",
+"message": "Invalid category ID" } ```</td>
+</tr>
+</tbody>
+</table>
+### Liste des cartes possédées dans un pays en particulier
+<table>
+<thead>
+<tr class="header">
+<th>GET :closed_lock_with_key:</th>
+<th>`/collection/filter/country/{country_id}`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Permet d'obtenir la liste des cartes possédées dans un pays en
+particulier</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>Token existant et valide</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>Aucun.</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td><span dir="">voir `/collection`</span></td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>```json { "success": false, "status": 404, "error": "NOT FOUND",
+"message": "Invalid country ID" } ```</td>
+</tr>
+</tbody>
+</table>
+### Liste des cartes possédées dans un continent en particulier
+<table>
+<thead>
+<tr class="header">
+<th>GET :closed_lock_with_key:</th>
+<th>`/collection/filter/continent/{continent_id}`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Permet d'obtenir la liste des cartes possédées dans un continent en
+particulier</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>Token existant et valide</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>Aucun.</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td><span dir="">voir `/collection`</span></td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>```json { "success": false, "status": 404, "error": "NOT FOUND",
+"message": "Invalid continent ID" } ```</td>
+</tr>
+</tbody>
+</table>
+## Pack de récompense ### Vérification du statut du pack
+<table>
+<thead>
+<tr class="header">
+<th>GET :closed_lock_with_key:</th>
+<th>`/reward/status`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Permet de vérifier le statut du pack de récompense.</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>* Token existant et valide</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>Aucun.</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"success", "content": { "is_available": true/false, "next_opening": "" }
+} ```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>N/A</td>
+</tr>
+</tbody>
+</table>
+### Ouverture du pack
+<table>
+<thead>
+<tr class="header">
+<th>POST :closed_lock_with_key:</th>
+<th>`/reward/open`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Permet d'ouvrir le pack de récompenses</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>* Token existant et valide * Compte activé * Pack disponible à
+l'ouverture</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>Aucun</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"success", "content": { "cards": [ { "id": "", "name": "",
+"description": "", "code": "", "birth": "", "death": "", "img": "",
+"is_new": true/false, "is_gold": true/false, "category": { "id": "",
+"name": "" }, "country": { "id": "", "name": "" } }, { ... } ] } }
+```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>```json { "success": false, "status": 403, "error": "FORBIDDEN",
+"message": " * Pack is not available yet * Account has not been
+activated yet. Please confirm your e-mail address. " } ```</td>
+</tr>
+</tbody>
+</table>
+## Partage des cartes ### Récupération du statut de partage d'une carte
+<table>
+<thead>
+<tr class="header">
+<th>GET :closed_lock_with_key:</th>
+<th>`/card/share/status/{card_id}`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Récupère le statut de partage d'une carte</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>* Token existant et valide * Identifiant de carte valide * Carte
+possédée</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>Aucun.</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"success", "content": { "is_more_shareable": true/false,
+"is_more_shareable_gold": true/false, "entities": [ { "id": "",
+"is_shared": true/false, "code": " or null" }, { ... } ] } } ```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>```json { "success": false, "status": 404, "error": "NOT FOUND",
+"message": "Invalid card ID" } ``` ```plaintext { "success": false,
+"status": 403, "error": "FORBIDDEN", "message": "You do not possess this
+card" } ```</td>
+</tr>
+</tbody>
+</table>
+L'attribut `is_more_shareable` décrit si au moins une carte peut encore
+activer le partage, en plus de ceux qui sont déjà en cours de partage.
+En l'occurrence, l'attribut est à `true` si au moins deux entités n'ont
+pas le partage activé. ### Activation du partage d'une carte
+<table>
+<thead>
+<tr class="header">
+<th>POST :closed_lock_with_key:</th>
+<th>`card/share/enable/{entity_id}`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Active le partage d'une entité d'une carte</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>* Token existant et valide * Compte activé * Identifiant d'entité
+valide * Entité possédée * Carte encore partageable * Entité pas encore
+partagée</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>Aucun.</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"card share enabled", "content": { "code": "" } } ```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>```json { "success": false, "status": 404, "error": "NOT FOUND",
+"message": "Invalid entity ID" } ``` ```json { "success": false,
+"status": 403, "error": "FORBIDDEN", "message": " * Card is not
+shareable * Card is already shared * Account has not been activated yet.
+Please confirm your e-mail address " } ```</td>
+</tr>
+</tbody>
+</table>
+### Désactivation du partage d'une carte
+<table>
+<thead>
+<tr class="header">
+<th>POST :closed_lock_with_key:</th>
+<th>`card/share/disable/{entity_id}`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Active le partage d'une entité d'une carte</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>* Token existant et valide * Compte activé * Identifiant d'entité
+valide * Entité possédée * Partage activé</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>Aucun.</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"card share disabled" } ```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>```json { "success": false, "status": 403, "error": "FORBIDDEN",
+"message": " * Card is not shared * Account has not been activated yet.
+Please confirm your e-mail address" } ``` ```json { "success": false,
+"status": 404, "error": "NOT FOUND", "message": "Invalid entity ID" }
+```</td>
+</tr>
+</tbody>
+</table>
+### Utilisation d'un code de partage
+<table>
+<thead>
+<tr class="header">
+<th>POST :closed_lock_with_key:</th>
+<th>`/card/activate/{share_code}`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Permet l'utilisation d'un code de partage pour initier le transfert
+d'une carte</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>* Token existant et valide * Compte activé * Code de partage
+valide</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>Aucun.</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"card activated successfully", "content": { "id": "", "quantity":
+{card_quantity}, "is_gold": true/false, "name": "", "description": "",
+"code": "", "birth": "", "death": "", "img": "", "category": { "id": "",
+"name": "" }, "country": { "id": "", "name": "" }, "continent": { "id":
+"", "name": "" } } } ```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>```json { "success": false, "status": 404, "error": "NOT FOUND",
+"message": "Invalid share code" } ``` ```json { "success": false,
+"status": 403, "error": "FORBIDDEN", "message": "Account has not been
+activated yet. Please confirm your e-mail address" } ```</td>
+</tr>
+</tbody>
+</table>
+## Administration Ces fonctions permettent d'effectuer l'administration
+de l'application et est uniquement destinée aux administrateurs
+(\`user.is_admin = true\`). ### Créer une carte
+<table>
+<thead>
+<tr class="header">
+<th>POST :closed_lock_with_key:</th>
+<th>`/admin/cards/create`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Permet de créer une nouvelle carte.</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>* Token existant et valide * Posséder le rôle `admin`</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>```json { "name": "", "description": "", "rarity": "(float)",
+"code": "(int)", "birth": "", "death": "", "img": "", "country": "",
+"continent": "", "category": "" } ```</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"card created successfully", "content": { "id": "" } } ```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>```json { "success": false, "status": 403, "error": "FORBIDDEN",
+"message": " * Card with the same name already exists" } ```</td>
+</tr>
+</tbody>
+</table>
+### Supprimer une carte
+<table>
+<thead>
+<tr class="header">
+<th>POST :closed_lock_with_key:</th>
+<th>`/admin/cards/delete/{card_id}`</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Permet de définitivement supprimer une carte.</td>
+</tr>
+<tr class="even">
+<td>Conditions</td>
+<td>* Token existant et valide * Posséder le rôle `admin` * Aucune
+entité de carte fait référence à cette carte</td>
+</tr>
+<tr class="odd">
+<td>Paramètres</td>
+<td>Aucun.</td>
+</tr>
+<tr class="even">
+<td>Réussite</td>
+<td>```json { "success": true, "status": 200, "error": null, "message":
+"card deleted successfully" } ```</td>
+</tr>
+<tr class="odd">
+<td>Echec</td>
+<td>```json { "success": false, "status": 403, "error": "FORBIDDEN",
+"message": "There is still cards entities that reference this card" }
+``` ```plaintext { "success": false, "status": 404, "error": "NOT
+FOUND", "message": "Invalid card ID" } ```</td>
+</tr>
+</tbody>
+</table>
+## Classement des joueurs TODO
+</body>
+</html>

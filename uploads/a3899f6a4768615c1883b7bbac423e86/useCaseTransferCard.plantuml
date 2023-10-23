@@ -1,0 +1,32 @@
+@startuml
+left to right direction
+
+' ACTORS
+actor User1
+actor User2
+
+
+' USE CASES AND SYSTEM
+package "Transfer card" as transferCard {
+    usecase "click transfert button" as btnTransfer
+    usecase "send card transfer code" as sendTransferCode
+}
+
+package "Add card" as addCard {
+    usecase "enter transfer code" as enterCode
+    usecase "see collection card" as seeCards
+}
+
+' RELATIONSHIPS BETWEEN ACTORS
+
+' RELATIONSHIPS BETWEEN ACTORS AND USE CASES
+User1 --> btnTransfer
+User1 --> sendTransferCode
+
+User2 --> enterCode
+User2 --> seeCards
+
+
+' RELATIONSHIPS BETWEEN USE CASES
+enterCode <-right. sendTransferCode: include
+@enduml

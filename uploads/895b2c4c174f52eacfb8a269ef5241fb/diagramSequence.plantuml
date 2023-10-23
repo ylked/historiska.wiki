@@ -1,0 +1,43 @@
+@startuml
+
+participant Client as cli
+participant Serveur as srv
+database    "Base de données" as db
+
+note over cli, db : Génération quotidienne de cartes
+alt successful case : Vérifier si pack de cartes pas encore ouvert 
+    srv -> db : Pack a ouvrir ?
+    db --> srv : Oui
+    srv --> cli : Afficher bouton ouverture pack
+    cli --> srv : Ouverture du pack
+    srv -> db : Utilisateur a ouvert pack
+    srv -> db : Ajout des cartes du pack dans carte possédée par utilisateur    
+end
+
+note over cli, db : Visualisation des cartes
+cli -> srv : Requête cartes possédées
+srv -> db : Liste cartes utilisateur
+srv --> cli : Affichage liste cartes
+
+note over cli, db : Création d'un compte
+cli -> srv : Requête création compte
+srv -> db : Création nouvel utilisateur
+srv --> cli : Utilisateur connecté 
+
+note over cli, db : Connexion au compte
+cli -> srv : Requête d'authentification
+srv -> db : Recherche utilisateur
+srv --> cli : Réponse d'autentification
+
+
+note over cli, db : Transfert de carte
+cli -> srv : Requête transfert carte
+srv -> db : Génération et ajout du code de transfert de la carte
+srv --> cli : Affichage du code de transfert de la carte
+
+note over cli, db : Impression des cartes
+cli -> srv : Requête impression cartes
+srv -> db : Requête cartes possédées par utilisateur
+srv --> cli : Liste cartes sous format d'impression (PDF)
+
+@enduml
